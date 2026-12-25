@@ -1,812 +1,196 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROMBONGAN KILC</title>
-
 <link rel="preload" as="image" href="/logo.66d2914e32.webp">
-
 <style>
 :root {
-  --red: #b91c1c;
-  --green: #16803c;
-  --green-dark: #166534;
-  --bg: #f5f6fa;
-  --text: #202637;
-  --muted: #788195;
-  --border: #e8eaf0;
-  --white: #ffffff;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 28px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.container {
-  max-width: 1350px;
-  margin: auto;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.logo {
-  width: 140px;
-  height: 100px;
-  object-fit: contain;
-  margin-bottom: 8px;
-  background-color: #ffffff !important;
-  color-scheme: only light;
-  forced-color-adjust: none;
-  opacity: 1 !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-  isolation: isolate;
-  padding: 8px;
-  border-radius: 12px;
-}
-
-.header h1 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.header p {
-  color: var(--muted);
-  margin: 8px 0 0;
-  font-size: 13px;
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-.summary {
-  background: var(--white);
-  border-radius: 15px;
-  padding: 22px;
-  box-shadow: 0 3px 15px rgba(0,0,0,.04);
-  text-align: center;
-  min-width: 0;
-}
-
-.summary-label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.summary-number {
-  font-size: 38px;
-  font-weight: 800;
-  color: var(--red);
-  margin-top: 7px;
-}
-
-.summary-number.next-month {
-  color: var(--green);
-}
-
-.summary-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 25px;
-}
-
-.countdown-card {
-  background: var(--white);
-  border-radius: 15px;
-  padding: 18px;
-  box-shadow: 0 3px 15px rgba(0,0,0,.04);
-  min-width: 0;
-}
-
-.countdown-card h3 {
-  margin: 0 0 6px;
-  font-size: 14px;
-}
-
-.countdown-subtitle {
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 15px;
-  line-height: 1.5;
-}
-
-.countdown-list {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.countdown-list li {
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-}
-
-.countdown-list li:last-child {
-  border-bottom: none;
-}
-
-.countdown-badge {
-  display: inline-block;
-  background: #fee2e2;
-  color: #991b1b;
-  padding: 4px 7px;
-  border-radius: 6px;
-  font-size: 10px;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-.ongoing-badge {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.link {
-  display: block;
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  text-align: left;
-  line-height: 1.5;
-}
-
-.link:hover {
-  color: var(--green-dark);
-  text-decoration: underline;
-}
-
-.countdown-list small {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.filter-card {
-  background: var(--white);
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 15px rgba(0,0,0,.04);
-}
-
-.filter-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.filter-group label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: white;
-  color: var(--text);
-  font-size: 13px;
-  outline: none;
-}
-
-select:focus {
-  border-color: var(--red);
-}
-
-.table-card {
-  background: var(--white);
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 3px 15px rgba(0,0,0,.04);
-  overflow: hidden;
-}
-
-.table-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  gap: 10px;
-}
-
-.table-heading h3 {
-  margin: 0;
-  font-size: 16px;
-}
-
-.total-label {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 700px;
-}
-
-th {
-  background: #fafafa;
-  color: #697386;
-  font-size: 11px;
-  text-align: left;
-  padding: 13px;
-  white-space: nowrap;
-}
-
-td {
-  padding: 14px 13px;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-}
-
-tbody tr:hover {
-  background: #fffafa;
-}
-
-.status {
-  display: inline-block;
-  background: #fef2f2;
-  color: var(--red);
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.empty {
-  text-align: center;
-  padding: 35px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.loading {
-  text-align: center;
-  padding: 50px;
-  color: var(--muted);
-}
-
-dialog {
-  border: none;
-  border-radius: 16px;
-  padding: 0;
-  width: min(550px, calc(100% - 30px));
-  max-height: 85vh;
-  max-height: 85dvh;
-  overflow: hidden;
-  flex-direction: column;
-  box-shadow: 0 15px 60px rgba(0,0,0,.25);
-  overscroll-behavior: contain;
-}
-
-dialog[open] {
-  display: flex;
-}
-
-dialog::backdrop {
-  background: rgba(15,23,42,.55);
-}
-
-.modal-header {
-  background: var(--red);
-  color: white;
-  padding: 20px;
-  position: relative;
-  flex: 0 0 auto;
-}
-
-.modal-header h2 {
-  margin: 0;
-  font-size: 19px;
-  padding-right: 25px;
-}
-
-.modal-header p {
-  margin: 7px 0 0;
-  font-size: 12px;
-  opacity: .85;
-}
-
-.close {
-  position: absolute;
-  top: 14px;
-  right: 15px;
-  border: none;
-  background: transparent;
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-.modal-body {
-  padding: 20px;
-  min-height: 0;
-  flex: 1 1 auto;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-}
-
-dl {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  margin: 0;
-}
-
-dt, dd {
-  margin: 0;
-  padding: 11px 5px;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-dt {
-  color: var(--muted);
-}
-
-dd {
-  font-weight: 700;
-  text-align: right;
-}
-
-/* DETAIL TAMBAHAN */
-
-.detail-section {
-  margin-top: 23px;
-}
-
-.detail-section h3 {
-  margin: 0 0 12px;
-  font-size: 13px;
-  color: var(--red);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 10px;
-}
-
-/* SATU PANEL UNTUK SEMUA REQUEST */
-
-.request-list {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0 13px;
-  background: #fff;
-}
-
-.request-item {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.request-item:last-child {
-  border-bottom: none;
-}
-
-.request-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.request-number {
-  flex: 0 0 23px;
-  width: 23px;
-  height: 23px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fef2f2;
-  color: var(--red);
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.request-text {
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-  padding-top: 2px;
-}
-
-.request-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 18px;
-  margin-left: 33px;
-  margin-top: 9px;
-}
-
-.request-meta div {
-  min-width: 0;
-}
-
-.request-meta span {
-  color: var(--muted);
-  font-size: 10px;
-  margin-right: 5px;
-}
-
-.request-meta strong {
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
-
-.no-request {
-  color: var(--muted);
-  font-size: 12px;
-  padding: 12px;
-  background: #fafafa;
-  border-radius: 9px;
-}
-
-/* NAVIGASI MENU UTAMA */
-
-.main-nav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 22px;
-}
-
-.nav-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 58px;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  color: #596174;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
-}
-
-.nav-button:hover {
-  border-color: #f1b5b5;
-  transform: translateY(-1px);
-}
-
-.nav-button.active {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(185, 28, 28, .18);
-}
-
-.nav-button .nav-icon {
-  font-size: 18px;
-  line-height: 1;
-}
-
-.menu-page[hidden] {
-  display: none !important;
-}
-
-.coming-soon {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 42px 24px;
-  box-shadow: 0 3px 15px rgba(0,0,0,.04);
-  text-align: center;
-}
-
-.coming-soon h2 {
-  margin: 0 0 9px;
-  font-size: 19px;
-}
-
-.coming-soon p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-@media(max-width: 900px) {
-  .countdown-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .countdown-card:last-child {
-    grid-column: 1 / -1;
-  }
-}
-
-@media(max-width: 600px) {
-  body { padding: 15px; }
-
-  .main-nav { gap: 7px; }
-
-  .nav-button {
-    min-height: 54px;
-    padding: 10px 5px;
-    gap: 5px;
-    flex-direction: column;
-    font-size: 11px;
-  }
-
-  .nav-button .nav-icon { font-size: 17px; }
-
-  .header h1 { font-size: 23px; }
-
-  .countdown-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .countdown-card:last-child {
-    grid-column: auto;
-  }
-
-  .filter-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .summary-grid {
-    gap: 10px;
-  }
-
-  .summary {
-    padding: 16px 10px;
-  }
-
-  .summary-label {
-    font-size: 11px;
-  }
-
-  .summary-number {
-    font-size: 30px;
-  }
-
-  .summary-note {
-    font-size: 10px;
-  }
+  --red:#b91c1c; --green:#16803c; --green-dark:#166534;
+  --bg:#f5f6fa; --text:#202637; --muted:#788195;
+  --border:#e8eaf0; --white:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:28px;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.container{max-width:1350px;margin:auto}
+.header{text-align:center;margin-bottom:28px}
+.logo{width:140px;height:100px;object-fit:contain;margin-bottom:8px;background-color:#fff!important;color-scheme:only light;forced-color-adjust:none;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;isolation:isolate;padding:8px;border-radius:12px}
+.header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:1.5px}
+.header p{color:var(--muted);margin:8px 0 0;font-size:13px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.summary{background:var(--white);border-radius:15px;padding:22px;box-shadow:0 3px 15px rgba(0,0,0,.04);text-align:center;min-width:0}
+.summary-label{color:var(--muted);font-size:13px;font-weight:700}
+.summary-number{font-size:38px;font-weight:800;color:var(--red);margin-top:7px}
+.summary-number.next-month{color:var(--green)}
+.summary-note{font-size:12px;color:var(--muted);margin-top:5px}
+.countdown-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:25px}
+.countdown-card{background:var(--white);border-radius:15px;padding:18px;box-shadow:0 3px 15px rgba(0,0,0,.04);min-width:0}
+.countdown-card h3{margin:0 0 6px;font-size:14px}
+.countdown-subtitle{color:var(--muted);font-size:11px;margin-bottom:15px;line-height:1.5}
+.countdown-list{padding:0;margin:0;list-style:none}
+.countdown-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:12px}
+.countdown-list li:last-child{border-bottom:none}
+.countdown-badge{display:inline-block;background:#fee2e2;color:#991b1b;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;margin-bottom:6px}
+.ongoing-badge{background:#dcfce7;color:#166534}
+.link{display:block;background:none;border:none;padding:0;color:var(--green);font-size:12px;font-weight:700;cursor:pointer;text-align:left;line-height:1.5}
+.link:hover{color:var(--green-dark);text-decoration:underline}
+.countdown-list small{display:block;color:var(--muted);margin-top:5px}
+.filter-card{background:var(--white);border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px rgba(0,0,0,.04)}
+.filter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.filter-group label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:white;color:var(--text);font-size:13px;outline:none}
+select:focus{border-color:var(--red)}
+.table-card{background:var(--white);border-radius:15px;padding:20px;box-shadow:0 3px 15px rgba(0,0,0,.04);overflow:hidden}
+.table-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
+.table-heading h3{margin:0;font-size:16px}
+.total-label{font-size:12px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th{background:#fafafa;color:#697386;font-size:11px;text-align:left;padding:13px;white-space:nowrap}
+td{padding:14px 13px;border-bottom:1px solid var(--border);font-size:12px}
+tbody tr:hover{background:#fffafa}
+.status{display:inline-block;background:#fef2f2;color:var(--red);padding:5px 8px;border-radius:6px;font-size:10px;font-weight:700}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.loading{text-align:center;padding:50px;color:var(--muted)}
+dialog{border:none;border-radius:16px;padding:0;width:min(550px,calc(100% - 30px));max-height:85vh;max-height:85dvh;overflow:hidden;flex-direction:column;box-shadow:0 15px 60px rgba(0,0,0,.25);overscroll-behavior:contain}
+dialog[open]{display:flex}
+dialog::backdrop{background:rgba(15,23,42,.55)}
+.modal-header{background:var(--red);color:white;padding:20px;position:relative;flex:0 0 auto}
+.modal-header h2{margin:0;font-size:19px;padding-right:25px}
+.modal-header p{margin:7px 0 0;font-size:12px;opacity:.85}
+.close{position:absolute;top:14px;right:15px;border:none;background:transparent;color:white;font-size:25px;cursor:pointer}
+.modal-body{padding:20px;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior-y:contain;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0}
+dt,dd{margin:0;padding:11px 5px;border-bottom:1px solid var(--border);font-size:12px;overflow-wrap:anywhere}
+dt{color:var(--muted)}
+dd{font-weight:700;text-align:right}
+.detail-section{margin-top:23px}
+.detail-section h3{margin:0 0 12px;font-size:13px;color:var(--red);border-bottom:1px solid var(--border);padding-bottom:10px}
+.request-list{border:1px solid var(--border);border-radius:10px;padding:0 13px;background:#fff}
+.request-item{padding:13px 0;border-bottom:1px solid var(--border)}
+.request-item:last-child{border-bottom:none}
+.request-content{display:flex;align-items:flex-start;gap:10px}
+.request-number{flex:0 0 23px;width:23px;height:23px;display:flex;align-items:center;justify-content:center;background:#fef2f2;color:var(--red);border-radius:6px;font-size:11px;font-weight:800}
+.request-text{font-size:12px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.request-meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin-left:33px;margin-top:9px}
+.request-meta div{min-width:0}
+.request-meta span{color:var(--muted);font-size:10px;margin-right:5px}
+.request-meta strong{font-size:11px;overflow-wrap:anywhere}
+.no-request{color:var(--muted);font-size:12px;padding:12px;background:#fafafa;border-radius:9px}
+.main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.nav-button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:14px 18px;border:1px solid var(--border);border-radius:12px;background:#fff;color:#596174;font-size:14px;font-weight:800;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.nav-button:hover{border-color:#f1b5b5;transform:translateY(-1px)}
+.nav-button.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 12px rgba(185,28,28,.18)}
+.nav-button .nav-icon{font-size:18px;line-height:1}
+.menu-page[hidden]{display:none!important}
+.coming-soon{background:var(--white);border:1px solid var(--border);border-radius:15px;padding:42px 24px;box-shadow:0 3px 15px rgba(0,0,0,.04);text-align:center}
+.coming-soon h2{margin:0 0 9px;font-size:19px}
+.coming-soon p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.database-filters{background:#fff;border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px rgba(0,0,0,.04)}
+.database-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.database-panel{background:#fff;border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px rgba(0,0,0,.04);min-width:0}
+.database-panel h3{font-size:15px;margin:0 0 15px;color:var(--text)}
+.database-status{padding:14px 16px;border-radius:10px;background:#f8fafc;color:#64748b;font-size:13px;line-height:1.6;margin-bottom:18px}
+.database-status.error{background:#fef2f2;color:#991b1b}
+.database-status.success{background:#f0fdf4;color:#166534}
+.database-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.database-meta span{background:#fef2f2;color:#991b1b;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}
+.database-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.database-subpanel{border:1px solid var(--border);border-radius:11px;padding:14px;min-width:0}
+.database-subpanel h4{margin:0 0 12px;font-size:13px;color:var(--red)}
+.database-table{min-width:600px}
+.database-table th{background:#fafafa}
+.database-table td,.database-table th{padding:10px;font-size:11px}
+.database-rundown-day{margin:14px 0 9px;padding:10px 12px;background:#fef2f2;border-left:4px solid var(--red);border-radius:6px;font-size:12px;font-weight:800;color:#991b1b}
+.database-empty{padding:22px;text-align:center;background:#fafafa;color:var(--muted);border-radius:9px;font-size:12px}
+@media(max-width:700px){.database-filter-grid,.database-columns{grid-template-columns:1fr}.database-panel{padding:15px}}
+@media(max-width:900px){.countdown-grid{grid-template-columns:1fr 1fr}.countdown-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+ body{padding:15px}
+ .main-nav{gap:7px}
+ .nav-button{min-height:54px;padding:10px 5px;gap:5px;flex-direction:column;font-size:11px}
+ .nav-button .nav-icon{font-size:17px}
+ .header h1{font-size:23px}
+ .countdown-grid{grid-template-columns:1fr}
+ .countdown-card:last-child{grid-column:auto}
+ .filter-grid{grid-template-columns:1fr}
+ .summary-grid{gap:10px}
+ .summary{padding:16px 10px}
+ .summary-label{font-size:11px}
+ .summary-number{font-size:30px}
+ .summary-note{font-size:10px}
 }
 </style>
 </head>
-
 <body>
 <div class="container">
+<header class="header">
+<img id="logo" class="logo" src="/logo.66d2914e32.webp" alt="Logo perusahaan" fetchpriority="high">
+<h1>ROMBONGAN KILC</h1>
+<p>GROUP ARRIVAL & CHECK OUT MONITORING</p>
+</header>
 
-  <header class="header">
-    <img
-      id="logo"
-      class="logo"
-      src="/logo.66d2914e32.webp"
-      alt="Logo perusahaan"
-      fetchpriority="high"
-    >
-    <h1>ROMBONGAN KILC</h1>
-    <p>GROUP ARRIVAL & CHECK OUT MONITORING</p>
-  </header>
+<nav class="main-nav" aria-label="Menu utama">
+<button type="button" class="nav-button active" data-menu="dashboard" aria-pressed="true" onclick="pilihMenu('dashboard')"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span></button>
+<button type="button" class="nav-button" data-menu="database" aria-pressed="false" onclick="pilihMenu('database')"><span class="nav-icon" aria-hidden="true">▤</span><span>Database</span></button>
+<button type="button" class="nav-button" data-menu="camp" aria-pressed="false" onclick="pilihMenu('camp')"><span class="nav-icon" aria-hidden="true">⌂</span><span>Camp</span></button>
+</nav>
 
-  <nav class="main-nav" aria-label="Menu utama">
-    <button type="button" class="nav-button active" data-menu="dashboard" aria-pressed="true" onclick="pilihMenu('dashboard')">
-      <span class="nav-icon" aria-hidden="true">▦</span>
-      <span>Dashboard</span>
-    </button>
+<main>
+<section id="dashboardPage" class="menu-page">
+<section class="summary-grid">
+<div class="summary"><div class="summary-label">UPCOMING ROMBONGAN BULAN INI</div><div class="summary-number" id="jumlahBulan">0</div><div class="summary-note" id="namaBulan"></div></div>
+<div class="summary"><div class="summary-label">UPCOMING ROMBONGAN BULAN DEPAN</div><div class="summary-number next-month" id="jumlahBulanDepan">0</div><div class="summary-note" id="namaBulanDepan"></div></div>
+</section>
+<section class="countdown-grid">
+<div class="countdown-card"><h3>COUNTDOWN KEDATANGAN</h3><div class="countdown-subtitle">Rombongan yang akan check-in dalam H-7 sampai hari H</div><ul class="countdown-list" id="kedatangan"><li>Memuat data...</li></ul></div>
+<div class="countdown-card"><h3>ON GOING</h3><div class="countdown-subtitle">Rombongan yang sudah check-in dan check-out masih lebih dari 7 hari</div><ul class="countdown-list" id="ongoing"><li>Memuat data...</li></ul></div>
+<div class="countdown-card"><h3>COUNTDOWN CHECK OUT</h3><div class="countdown-subtitle">Rombongan yang sudah check-in dan check-out dalam H-7 sampai hari H</div><ul class="countdown-list" id="checkOut"><li>Memuat data...</li></ul></div>
+</section>
+<section class="filter-card">
+<div class="filter-grid">
+<div class="filter-group"><label for="tahun">TAHUN</label><select id="tahun" onchange="tampil()"><option value="">Semua Tahun</option></select></div>
+<div class="filter-group"><label for="kategori">KATEGORI</label><select id="kategori" onchange="tampil()"><option value="UPCOMING">UPCOMING</option><option value="ON GOING">ON GOING</option><option value="CHECK OUT">CHECK OUT</option></select></div>
+<div class="filter-group"><label for="bulan">BULAN</label><select id="bulan" onchange="tampil()"><option value="">Semua Bulan</option><option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select></div>
+</div>
+</section>
+<section class="table-card">
+<div class="table-heading"><h3 id="judulTabel">DAFTAR UPCOMING ROMBONGAN</h3><span class="total-label" id="totalData">0 rombongan</span></div>
+<div class="table-wrap"><table><thead><tr><th>NO</th><th>NAMA INSTANSI</th><th>PROGRAM</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>PESERTA</th><th>CAMP</th><th>DETAIL</th></tr></thead><tbody id="tabelData"><tr><td colspan="8" class="loading">Memuat data...</td></tr></tbody></table></div>
+</section>
+</section>
 
-    <button type="button" class="nav-button" data-menu="database" aria-pressed="false" onclick="pilihMenu('database')">
-      <span class="nav-icon" aria-hidden="true">▤</span>
-      <span>Database</span>
-    </button>
+<section id="databasePage" class="menu-page" hidden>
+<section class="database-filters">
+<div class="database-filter-grid">
+<div class="filter-group"><label for="dbTahun">TAHUN</label><select id="dbTahun" onchange="perbaruiPilihanDatabase()"><option value="">Semua Tahun</option></select></div>
+<div class="filter-group"><label for="dbBulan">BULAN</label><select id="dbBulan" onchange="perbaruiPilihanDatabase()"><option value="">Semua Bulan</option><option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select></div>
+<div class="filter-group"><label for="dbNama">NAMA ROMBONGAN / SEKOLAH</label><select id="dbNama" onchange="muatDatabaseTerpilih()"><option value="">Pilih nama rombongan</option></select></div>
+</div>
+</section>
+<div id="databaseMessage" class="database-status">Pilih tahun, bulan, dan nama rombongan untuk melihat database member.</div>
+<div id="databaseContent" hidden>
+<section class="database-panel"><h3>DATA MEMBER</h3><div id="databaseMember"></div></section>
+<section class="database-panel"><h3>ACTIVITY RUNDOWN</h3><div id="databaseRundown"></div></section>
+</div>
+</section>
 
-    <button type="button" class="nav-button" data-menu="camp" aria-pressed="false" onclick="pilihMenu('camp')">
-      <span class="nav-icon" aria-hidden="true">⌂</span>
-      <span>Camp</span>
-    </button>
-  </nav>
-
-  <main>
-
-    <!-- MENU DASHBOARD -->
-    <section id="dashboardPage" class="menu-page">
-
-      <section class="summary-grid">
-        <div class="summary">
-          <div class="summary-label">UPCOMING ROMBONGAN BULAN INI</div>
-          <div class="summary-number" id="jumlahBulan">0</div>
-          <div class="summary-note" id="namaBulan"></div>
-        </div>
-
-        <div class="summary">
-          <div class="summary-label">UPCOMING ROMBONGAN BULAN DEPAN</div>
-          <div class="summary-number next-month" id="jumlahBulanDepan">0</div>
-          <div class="summary-note" id="namaBulanDepan"></div>
-        </div>
-      </section>
-
-      <section class="countdown-grid">
-        <div class="countdown-card">
-          <h3>COUNTDOWN KEDATANGAN</h3>
-          <div class="countdown-subtitle">
-            Rombongan yang akan check-in dalam H-7 sampai hari H
-          </div>
-          <ul class="countdown-list" id="kedatangan">
-            <li>Memuat data...</li>
-          </ul>
-        </div>
-
-        <div class="countdown-card">
-          <h3>ON GOING</h3>
-          <div class="countdown-subtitle">
-            Rombongan yang sudah check-in dan check-out masih lebih dari 7 hari
-          </div>
-          <ul class="countdown-list" id="ongoing">
-            <li>Memuat data...</li>
-          </ul>
-        </div>
-
-        <div class="countdown-card">
-          <h3>COUNTDOWN CHECK OUT</h3>
-          <div class="countdown-subtitle">
-            Rombongan yang sudah check-in dan check-out dalam H-7 sampai hari H
-          </div>
-          <ul class="countdown-list" id="checkOut">
-            <li>Memuat data...</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="filter-card">
-        <div class="filter-grid">
-
-          <div class="filter-group">
-            <label for="tahun">TAHUN</label>
-            <select id="tahun" onchange="tampil()">
-              <option value="">Semua Tahun</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <label for="kategori">KATEGORI</label>
-            <select id="kategori" onchange="tampil()">
-              <option value="UPCOMING">UPCOMING</option>
-              <option value="ON GOING">ON GOING</option>
-              <option value="CHECK OUT">CHECK OUT</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <label for="bulan">BULAN</label>
-            <select id="bulan" onchange="tampil()">
-              <option value="">Semua Bulan</option>
-              <option value="01">Januari</option>
-              <option value="02">Februari</option>
-              <option value="03">Maret</option>
-              <option value="04">April</option>
-              <option value="05">Mei</option>
-              <option value="06">Juni</option>
-              <option value="07">Juli</option>
-              <option value="08">Agustus</option>
-              <option value="09">September</option>
-              <option value="10">Oktober</option>
-              <option value="11">November</option>
-              <option value="12">Desember</option>
-            </select>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="table-card">
-        <div class="table-heading">
-          <h3 id="judulTabel">DAFTAR UPCOMING ROMBONGAN</h3>
-          <span class="total-label" id="totalData">0 rombongan</span>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>NO</th>
-                <th>NAMA INSTANSI</th>
-                <th>PROGRAM</th>
-                <th>CHECK-IN</th>
-                <th>CHECK-OUT</th>
-                <th>PESERTA</th>
-                <th>CAMP</th>
-                <th>DETAIL</th>
-              </tr>
-            </thead>
-
-            <tbody id="tabelData">
-              <tr>
-                <td colspan="8" class="loading">Memuat data...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-    </section>
-
-    <!-- MENU DATABASE -->
-    <section id="databasePage" class="menu-page" hidden>
-      <div class="coming-soon">
-        <h2>DATABASE</h2>
-        <p>
-          Area Database. Dropdown tahun, bulan, nama rombongan,
-          data member, dan rundown akan kita tambahkan pada tahap berikutnya.
-        </p>
-      </div>
-    </section>
-
-    <!-- MENU CAMP -->
-    <section id="campPage" class="menu-page" hidden>
-      <div class="coming-soon">
-        <h2>CAMP</h2>
-        <p>
-          Area Camp. Informasi rombongan, pilihan camp, ringkasan kamar
-          dan slot, serta rekap kamar akan kita tambahkan pada tahap berikutnya.
-        </p>
-      </div>
-    </section>
-
-  </main>
+<section id="campPage" class="menu-page" hidden>
+<div class="coming-soon"><h2>CAMP</h2><p>Area Camp. Informasi rombongan, pilihan camp, ringkasan kamar dan slot, serta rekap kamar akan kita tambahkan pada tahap berikutnya.</p></div>
+</section>
+</main>
 </div>
 
 <dialog id="detail">
-  <div class="modal-header">
-    <button class="close" type="button" onclick="tutupDetail()">×</button>
-    <h2 id="judulDetail">Detail Rombongan</h2>
-    <p>INFORMASI ROMBONGAN</p>
-  </div>
-  <div class="modal-body" id="isi"></div>
+<div class="modal-header"><button class="close" type="button" onclick="tutupDetail()">×</button><h2 id="judulDetail">Detail Rombongan</h2><p>INFORMASI ROMBONGAN</p></div>
+<div class="modal-body" id="isi"></div>
 </dialog>
 
 <script>
-
-/* KONEKSI API APPS SCRIPT PERUSAHAAN */
+  /* KONEKSI API APPS SCRIPT PERUSAHAAN */
 const API_URL = 'https://script.google.com/a/macros/languagecenter.id/s/AKfycbx64hm576VKSYq6lGe5TiRRaPlDabjB13OH5eaF-CWTqJDTa-04ZALcHgu3TerMOQkpWQ/exec';
-
 
 /* NAVIGASI DASHBOARD / DATABASE / CAMP */
 function pilihMenu(menu) {
@@ -821,7 +205,6 @@ function pilihMenu(menu) {
   Object.keys(halaman).forEach(nama => {
     const aktif = nama === menu;
     halaman[nama].hidden = !aktif;
-
     const tombol = document.querySelector('[data-menu="' + nama + '"]');
 
     if (tombol) {
@@ -831,18 +214,15 @@ function pilihMenu(menu) {
   });
 }
 
-
 let semua = [];
 let hariIni = '';
 let posisiScrollSebelumPopup = 0;
 
 const $ = id => document.getElementById(id);
 
-
 /* MEMANGGIL API MENGGUNAKAN JSONP */
-function panggilAPI(action) {
+function panggilAPI(action, params = {}) {
   return new Promise((resolve, reject) => {
-
     const callbackName =
       'kilcCallback_' + action + '_' +
       Date.now() + '_' +
@@ -852,10 +232,7 @@ function panggilAPI(action) {
 
     const bersihkan = () => {
       delete window[callbackName];
-
-      if (script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
+      if (script.parentNode) script.parentNode.removeChild(script);
     };
 
     window[callbackName] = function(data) {
@@ -865,22 +242,22 @@ function panggilAPI(action) {
 
     script.onerror = function() {
       bersihkan();
-
       reject(new Error(
         'Tidak dapat terhubung ke Apps Script. Periksa URL dan izin deployment.'
       ));
     };
 
-    script.src =
-      API_URL +
-      '?action=' + encodeURIComponent(action) +
-      '&callback=' + encodeURIComponent(callbackName) +
-      '&_=' + Date.now();
+    const query = new URLSearchParams({
+      action: action,
+      callback: callbackName,
+      _: String(Date.now()),
+      ...params
+    });
 
+    script.src = API_URL + '?' + query.toString();
     document.body.appendChild(script);
   });
 }
-
 
 function aman(value) {
   return String(value == null ? '' : value)
@@ -891,12 +268,9 @@ function aman(value) {
     .replace(/'/g, '&#039;');
 }
 
-
 function tanggal(value) {
   if (!value) return '-';
-
   const p = value.split('-');
-
   if (p.length !== 3) return value;
 
   const namaBulan = [
@@ -909,16 +283,12 @@ function tanggal(value) {
     namaBulan[Number(p[1]) - 1] + ' ' + p[0];
 }
 
-
 function selisih(value) {
   if (!value || !hariIni) return null;
-
   const a = new Date(hariIni + 'T00:00:00');
   const b = new Date(value + 'T00:00:00');
-
   return Math.round((b - a) / 86400000);
 }
-
 
 function tampilRingkasan() {
   if (!hariIni) return;
@@ -933,23 +303,22 @@ function tampilRingkasan() {
   );
 
   const tahunDepan = String(tanggalBulanDepan.getFullYear());
-
   const bulanDepan = String(
     tanggalBulanDepan.getMonth() + 1
   ).padStart(2, '0');
 
   const periodeBulanDepan = tahunDepan + '-' + bulanDepan;
 
-  const jumlahIni = semua.filter(r => {
-    return r.masuk &&
-      r.masuk >= hariIni &&
-      r.masuk.substring(0, 7) === bulanIni;
-  }).length;
+  const jumlahIni = semua.filter(r =>
+    r.masuk &&
+    r.masuk >= hariIni &&
+    r.masuk.substring(0, 7) === bulanIni
+  ).length;
 
-  const jumlahDepan = semua.filter(r => {
-    return r.masuk &&
-      r.masuk.substring(0, 7) === periodeBulanDepan;
-  }).length;
+  const jumlahDepan = semua.filter(r =>
+    r.masuk &&
+    r.masuk.substring(0, 7) === periodeBulanDepan
+  ).length;
 
   $('jumlahBulan').textContent = jumlahIni;
   $('jumlahBulanDepan').textContent = jumlahDepan;
@@ -966,7 +335,6 @@ function tampilRingkasan() {
   $('namaBulanDepan').textContent =
     namaBulan[Number(bulanDepan) - 1] + ' ' + tahunDepan;
 }
-
 
 function isiTahun() {
   const tahunSelect = $('tahun');
@@ -985,65 +353,49 @@ function isiTahun() {
       '<option value="' + aman(t) + '">' + aman(t) + '</option>'
     ).join('');
 
-  if (tahun.includes(tahunLama)) {
-    tahunSelect.value = tahunLama;
-  }
+  if (tahun.includes(tahunLama)) tahunSelect.value = tahunLama;
 }
-
 
 function dataKedatangan() {
   return semua.filter(r => {
     const hMasuk = selisih(r.masuk);
-
     return hMasuk !== null && hMasuk >= 0 && hMasuk <= 7;
-
   }).sort((a, b) => a.masuk.localeCompare(b.masuk));
 }
-
 
 function dataOngoing() {
   return semua.filter(r => {
     const hMasuk = selisih(r.masuk);
     const hKeluar = selisih(r.keluar);
-
     return hMasuk !== null &&
       hKeluar !== null &&
       hMasuk < 0 &&
       hKeluar > 7;
-
   }).sort((a, b) => a.keluar.localeCompare(b.keluar));
 }
-
 
 function dataCheckOut() {
   return semua.filter(r => {
     const hMasuk = selisih(r.masuk);
     const hKeluar = selisih(r.keluar);
-
     return hMasuk !== null &&
       hKeluar !== null &&
       hMasuk < 0 &&
       hKeluar >= 0 &&
       hKeluar <= 7;
-
   }).sort((a, b) => a.keluar.localeCompare(b.keluar));
 }
 
-
 function buatList(data, jenis) {
-  if (!data.length) {
-    return '<li>Tidak ada rombongan</li>';
-  }
+  if (!data.length) return '<li>Tidak ada rombongan</li>';
 
   return data.map(r => {
-
     const index = semua.indexOf(r);
     let badge = '';
     let info = '';
 
     if (jenis === 'masuk') {
       const h = selisih(r.masuk);
-
       badge = h === 0 ? 'HARI INI' : 'H-' + h;
       info = 'Check-in: ' + tanggal(r.masuk);
     }
@@ -1055,7 +407,6 @@ function buatList(data, jenis) {
 
     if (jenis === 'keluar') {
       const h = selisih(r.keluar);
-
       badge = h === 0 ? 'HARI INI' : 'H-' + h;
       info = 'Check-out: ' + tanggal(r.keluar);
     }
@@ -1067,54 +418,38 @@ function buatList(data, jenis) {
     return `
       <li>
         <span class="${classBadge}">${aman(badge)}</span>
-
         <button type="button" class="link" data-id="${index}">
           ${aman(r.nama)}
         </button>
-
         <small>${aman(info)}</small>
       </li>
     `;
-
   }).join('');
 }
 
-
 function tampilCountdown() {
-  $('kedatangan').innerHTML =
-    buatList(dataKedatangan(), 'masuk');
-
-  $('ongoing').innerHTML =
-    buatList(dataOngoing(), 'ongoing');
-
-  $('checkOut').innerHTML =
-    buatList(dataCheckOut(), 'keluar');
+  $('kedatangan').innerHTML = buatList(dataKedatangan(), 'masuk');
+  $('ongoing').innerHTML = buatList(dataOngoing(), 'ongoing');
+  $('checkOut').innerHTML = buatList(dataCheckOut(), 'keluar');
 }
-
 
 function hitungKategori() {
   const kategori = $('kategori').value;
 
   if (kategori === 'UPCOMING') {
-    return semua.filter(r =>
-      r.masuk && r.masuk >= hariIni
-    );
+    return semua.filter(r => r.masuk && r.masuk >= hariIni);
   }
 
   if (kategori === 'ON GOING') {
     return semua.filter(r =>
-      r.masuk &&
-      r.keluar &&
+      r.masuk && r.keluar &&
       r.masuk < hariIni &&
       r.keluar >= hariIni
     );
   }
 
-  return semua.filter(r =>
-    r.keluar && r.keluar < hariIni
-  );
+  return semua.filter(r => r.keluar && r.keluar < hariIni);
 }
-
 
 function tampil() {
   const kategori = $('kategori').value;
@@ -1122,9 +457,7 @@ function tampil() {
   const bulan = $('bulan').value;
 
   let hasil = hitungKategori();
-
-  const kolomTanggal =
-    kategori === 'CHECK OUT' ? 'keluar' : 'masuk';
+  const kolomTanggal = kategori === 'CHECK OUT' ? 'keluar' : 'masuk';
 
   if (tahun) {
     hasil = hasil.filter(r =>
@@ -1145,35 +478,23 @@ function tampil() {
   );
 
   if (kategori === 'UPCOMING') {
-    $('judulTabel').textContent =
-      'DAFTAR UPCOMING ROMBONGAN';
-
+    $('judulTabel').textContent = 'DAFTAR UPCOMING ROMBONGAN';
   } else if (kategori === 'ON GOING') {
-    $('judulTabel').textContent =
-      'DAFTAR ROMBONGAN ON GOING';
-
+    $('judulTabel').textContent = 'DAFTAR ROMBONGAN ON GOING';
   } else {
-    $('judulTabel').textContent =
-      'DAFTAR ROMBONGAN CHECK OUT';
+    $('judulTabel').textContent = 'DAFTAR ROMBONGAN CHECK OUT';
   }
 
-  $('totalData').textContent =
-    hasil.length + ' rombongan';
+  $('totalData').textContent = hasil.length + ' rombongan';
 
   if (!hasil.length) {
     $('tabelData').innerHTML = `
-      <tr>
-        <td colspan="8" class="empty">
-          Tidak ada data rombongan.
-        </td>
-      </tr>
+      <tr><td colspan="8" class="empty">Tidak ada data rombongan.</td></tr>
     `;
-
     return;
   }
 
   $('tabelData').innerHTML = hasil.map((r, i) => {
-
     const index = semua.indexOf(r);
 
     return `
@@ -1185,31 +506,19 @@ function tampil() {
         <td>${aman(tanggal(r.keluar))}</td>
         <td>${aman(r.peserta)}</td>
         <td>${aman(r.camp || '-')}</td>
-        <td>
-          <button type="button" class="link" data-id="${index}">
-            Lihat detail
-          </button>
-        </td>
+        <td><button type="button" class="link" data-id="${index}">Lihat detail</button></td>
       </tr>
     `;
-
   }).join('');
 }
 
-
-/* ==========================================
-   MEMBUAT BAGIAN DETAIL TAMBAHAN
-========================================== */
-
+/* DETAIL TAMBAHAN */
 function buatDetailTambahan(data) {
   if (!data || !data.tersedia) {
     return `
       <div class="detail-section">
         <h3>INFORMASI TAMBAHAN</h3>
-
-        <div class="no-request">
-          Tab detail sekolah belum ditemukan.
-        </div>
+        <div class="no-request">Tab detail sekolah belum ditemukan.</div>
       </div>
     `;
   }
@@ -1227,7 +536,6 @@ function buatDetailTambahan(data) {
   const bagianInformasi = `
     <div class="detail-section">
       <h3>INFORMASI TAMBAHAN</h3>
-
       <dl>
         ${informasi.map(([label, value]) => `
           <dt>${aman(label)}</dt>
@@ -1237,9 +545,7 @@ function buatDetailTambahan(data) {
     </div>
   `;
 
-  const requests = Array.isArray(data.requests)
-    ? data.requests
-    : [];
+  const requests = Array.isArray(data.requests) ? data.requests : [];
 
   let bagianRequest = `
     <div class="detail-section">
@@ -1250,13 +556,8 @@ function buatDetailTambahan(data) {
     bagianRequest += '<div class="request-list">';
 
     bagianRequest += requests.map((item, index) => {
-
-      const keterangan =
-        String(item.keterangan || '').trim();
-
-      const pic =
-        String(item.pic || '').trim();
-
+      const keterangan = String(item.keterangan || '').trim();
+      const pic = String(item.pic || '').trim();
       let metadata = '';
 
       if (keterangan || pic) {
@@ -1264,19 +565,13 @@ function buatDetailTambahan(data) {
 
         if (keterangan) {
           metadata += `
-            <div>
-              <span>Keterangan:</span>
-              <strong>${aman(keterangan)}</strong>
-            </div>
+            <div><span>Keterangan:</span><strong>${aman(keterangan)}</strong></div>
           `;
         }
 
         if (pic) {
           metadata += `
-            <div>
-              <span>PIC:</span>
-              <strong>${aman(pic)}</strong>
-            </div>
+            <div><span>PIC:</span><strong>${aman(pic)}</strong></div>
           `;
         }
 
@@ -1285,45 +580,29 @@ function buatDetailTambahan(data) {
 
       return `
         <div class="request-item">
-
           <div class="request-content">
             <div class="request-number">${index + 1}</div>
-
-            <div class="request-text">
-              ${aman(item.request || '-')}
-            </div>
+            <div class="request-text">${aman(item.request || '-')}</div>
           </div>
-
           ${metadata}
-
         </div>
       `;
-
     }).join('');
 
     bagianRequest += '</div>';
-
   } else {
     bagianRequest += `
-      <div class="no-request">
-        Tidak ada request tambahan.
-      </div>
+      <div class="no-request">Tidak ada request tambahan.</div>
     `;
   }
 
   bagianRequest += '</div>';
-
   return bagianInformasi + bagianRequest;
 }
 
-
-/* ==========================================
-   POPUP DETAIL ROMBONGAN
-========================================== */
-
+/* POPUP DETAIL ROMBONGAN */
 function bukaDetail(index) {
   const r = semua[Number(index)];
-
   if (!r) return;
 
   $('judulDetail').textContent = r.nama;
@@ -1347,26 +626,19 @@ function bukaDetail(index) {
   ];
 
   const bagianUtama = '<dl>' +
-
     detail.map(([label, value]) => `
       <dt>${aman(label)}</dt>
       <dd>${aman(value || '-')}</dd>
     `).join('') +
-
     '</dl>';
 
-  const bagianTambahan =
-    buatDetailTambahan(r.detailTambahan);
+  const bagianTambahan = buatDetailTambahan(r.detailTambahan);
+  $('isi').innerHTML = bagianUtama + bagianTambahan;
 
-  $('isi').innerHTML =
-    bagianUtama + bagianTambahan;
-
-  posisiScrollSebelumPopup =
-    window.scrollY || window.pageYOffset || 0;
+  posisiScrollSebelumPopup = window.scrollY || window.pageYOffset || 0;
 
   document.documentElement.style.overflow = 'hidden';
   document.documentElement.style.overscrollBehavior = 'none';
-
   document.body.style.position = 'fixed';
   document.body.style.top = '-' + posisiScrollSebelumPopup + 'px';
   document.body.style.left = '0';
@@ -1378,148 +650,364 @@ function bukaDetail(index) {
   $('isi').scrollTop = 0;
 }
 
-
 function pulihkanScrollHalaman() {
   document.documentElement.style.overflow = '';
   document.documentElement.style.overscrollBehavior = '';
-
   document.body.style.position = '';
   document.body.style.top = '';
   document.body.style.left = '';
   document.body.style.right = '';
   document.body.style.width = '';
   document.body.style.overflow = '';
-
   window.scrollTo(0, posisiScrollSebelumPopup);
 }
 
-
 function tutupDetail() {
-  if ($('detail').open) {
-    $('detail').close();
-  }
+  if ($('detail').open) $('detail').close();
 }
-
 
 const areaPopup = $('isi');
 let posisiSentuhAwal = 0;
 
-
 areaPopup.addEventListener('wheel', function(e) {
   const elemen = this;
-
   const mentokAtas = elemen.scrollTop <= 0;
-
   const mentokBawah =
-    Math.ceil(elemen.scrollTop + elemen.clientHeight) >=
-    elemen.scrollHeight;
-
+    Math.ceil(elemen.scrollTop + elemen.clientHeight) >= elemen.scrollHeight;
   const scrollKeAtas = e.deltaY < 0;
   const scrollKeBawah = e.deltaY > 0;
 
-  if (
-    (mentokAtas && scrollKeAtas) ||
-    (mentokBawah && scrollKeBawah)
-  ) {
+  if ((mentokAtas && scrollKeAtas) || (mentokBawah && scrollKeBawah)) {
     e.preventDefault();
     e.stopPropagation();
   }
-
 }, { passive: false });
 
-
 areaPopup.addEventListener('touchstart', function(e) {
-  if (e.touches.length === 1) {
-    posisiSentuhAwal = e.touches[0].clientY;
-  }
+  if (e.touches.length === 1) posisiSentuhAwal = e.touches[0].clientY;
 }, { passive: true });
-
 
 areaPopup.addEventListener('touchmove', function(e) {
   if (e.touches.length !== 1) return;
 
   const posisiSekarang = e.touches[0].clientY;
   const pergerakan = posisiSekarang - posisiSentuhAwal;
-
   const mentokAtas = this.scrollTop <= 0;
-
   const mentokBawah =
-    Math.ceil(this.scrollTop + this.clientHeight) >=
-    this.scrollHeight;
-
+    Math.ceil(this.scrollTop + this.clientHeight) >= this.scrollHeight;
   const tarikKeBawah = pergerakan > 0;
   const tarikKeAtas = pergerakan < 0;
 
-  if (
-    (mentokAtas && tarikKeBawah) ||
-    (mentokBawah && tarikKeAtas)
-  ) {
+  if ((mentokAtas && tarikKeBawah) || (mentokBawah && tarikKeAtas)) {
     e.preventDefault();
     e.stopPropagation();
   }
 
   posisiSentuhAwal = posisiSekarang;
-
 }, { passive: false });
-
 
 $('detail').addEventListener('close', pulihkanScrollHalaman);
 
-
 document.addEventListener('click', function(e) {
   const tombol = e.target.closest('[data-id]');
-
   if (!tombol) return;
-
   bukaDetail(tombol.dataset.id);
 });
 
-
 $('detail').addEventListener('click', function(e) {
-  if (e.target === $('detail')) {
-    tutupDetail();
-  }
+  if (e.target === $('detail')) tutupDetail();
 });
 
+/* DATABASE MEMBER + ACTIVITY RUNDOWN */
+let dataDatabaseAktif = null;
+let databaseSedangDimuat = false;
+
+function isiFilterTahunDatabase() {
+  const select = $('dbTahun');
+  const lama = select.value;
+
+  const tahun = [...new Set(
+    semua.map(r => r.masuk ? r.masuk.substring(0,4) : '').filter(Boolean)
+  )].sort();
+
+  select.innerHTML =
+    '<option value="">Semua Tahun</option>' +
+    tahun.map(t => `<option value="${aman(t)}">${aman(t)}</option>`).join('');
+
+  if (tahun.includes(lama)) select.value = lama;
+}
+
+function daftarRombonganDatabase() {
+  const tahun = $('dbTahun').value;
+  const bulan = $('dbBulan').value;
+
+  return semua.map((r, index) => ({...r, _index:index}))
+    .filter(r => {
+      if (!r.masuk) return false;
+      if (tahun && r.masuk.substring(0,4) !== tahun) return false;
+      if (bulan && r.masuk.substring(5,7) !== bulan) return false;
+      return true;
+    })
+    .sort((a,b) =>
+      (a.masuk || '').localeCompare(b.masuk || '') ||
+      a.nama.localeCompare(b.nama)
+    );
+}
+
+function perbaruiPilihanDatabase() {
+  const select = $('dbNama');
+  const sebelumnya = select.value;
+  const daftar = daftarRombonganDatabase();
+
+  select.innerHTML =
+    '<option value="">Pilih nama rombongan</option>' +
+    daftar.map(r =>
+      `<option value="${r._index}">${aman(r.nama)} — ${aman(tanggal(r.masuk))}</option>`
+    ).join('');
+
+  if (daftar.some(r => String(r._index) === sebelumnya)) {
+    select.value = sebelumnya;
+  } else {
+    select.value = '';
+    kosongkanDatabase('Pilih nama rombongan untuk menampilkan data member dan rundown.');
+  }
+}
+
+function kosongkanDatabase(pesan) {
+  $('databaseContent').hidden = true;
+  $('databaseMessage').hidden = false;
+  $('databaseMessage').className = 'database-status';
+  $('databaseMessage').textContent = pesan;
+  dataDatabaseAktif = null;
+}
+
+async function muatDatabaseTerpilih() {
+  const index = $('dbNama').value;
+
+  if (index === '') {
+    kosongkanDatabase('Pilih nama rombongan untuk menampilkan data member dan rundown.');
+    return;
+  }
+
+  const rombongan = semua[Number(index)];
+  if (!rombongan) return;
+
+  $('databaseContent').hidden = true;
+  $('databaseMessage').hidden = false;
+  $('databaseMessage').className = 'database-status';
+  $('databaseMessage').textContent = 'Mengambil data member dan rundown...';
+  databaseSedangDimuat = true;
+
+  try {
+    const hasil = await panggilAPI('database', {nama: rombongan.nama});
+    if (hasil && hasil.success === false) {
+      throw new Error(hasil.error || 'Gagal mengambil database.');
+    }
+
+    dataDatabaseAktif = hasil;
+    renderDatabase(hasil, rombongan);
+  } catch (error) {
+    $('databaseMessage').className = 'database-status error';
+    $('databaseMessage').textContent =
+      'Gagal mengambil database: ' + (error.message || error);
+  } finally {
+    databaseSedangDimuat = false;
+  }
+}
+
+function renderDatabase(data, rombongan) {
+  if (!data || !data.tersedia) {
+    $('databaseContent').hidden = true;
+    $('databaseMessage').hidden = false;
+    $('databaseMessage').className = 'database-status';
+    $('databaseMessage').textContent =
+      'Belum di-update. Sheet untuk ' + rombongan.nama +
+      ' belum berisi data atau belum tersedia.';
+    return;
+  }
+
+  const jumlahMember =
+    (data.memberPutra || []).length +
+    (data.memberPutri || []).length +
+    (data.members || []).length;
+
+  const jumlahRundown = (data.rundown || []).reduce(
+    (n, g) => n + (g.rows || []).length, 0
+  );
+
+  $('databaseMessage').hidden = false;
+  $('databaseMessage').className = 'database-status success';
+  $('databaseMessage').textContent =
+    `${rombongan.nama} · Format ${data.format} · ${jumlahMember} member · ${jumlahRundown} agenda rundown.`;
+
+  $('databaseContent').hidden = false;
+  renderDatabaseMember(data);
+  renderDatabaseRundown(data);
+}
+
+function renderDatabaseMember(data) {
+  const target = $('databaseMember');
+
+  if (data.format === 'JEJE') {
+    const panel = (judul, members) => {
+      if (!members || !members.length) {
+        return `
+          <div class="database-subpanel">
+            <h4>${judul}</h4>
+            <div class="database-empty">Belum ada data.</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="database-subpanel">
+          <h4>${judul}</h4>
+          <div class="table-wrap">
+            <table class="database-table">
+              <thead><tr><th>NO.</th><th>KAMAR</th><th>NAMA MEMBER</th></tr></thead>
+              <tbody>
+                ${members.map((m,i) => `
+                  <tr>
+                    <td>${i+1}</td>
+                    <td>${aman(m.kamar || '-')}</td>
+                    <td>${aman(m.nama || '-')}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    };
+
+    target.innerHTML =
+      `<div class="database-columns">${panel('PUTRA',data.memberPutra)}${panel('PUTRI',data.memberPutri)}</div>`;
+    return;
+  }
+
+  const members = data.members || [];
+
+  if (!members.length) {
+    target.innerHTML =
+      '<div class="database-empty">Data member belum di-update.</div>';
+    return;
+  }
+
+  target.innerHTML = `
+    <div class="table-wrap">
+      <table class="database-table">
+        <thead>
+          <tr>
+            <th>NO.</th><th>NAMA LENGKAP PESERTA</th><th>NO. KAMAR</th>
+            <th>KELAS DI SEKOLAH</th><th>KET</th><th>GENDER</th><th>SIZE BAJU</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${members.map((m,i) => `
+            <tr>
+              <td>${aman(m.no || i+1)}</td>
+              <td><b>${aman(m.nama)}</b></td>
+              <td>${aman(m.kamar)}</td>
+              <td>${aman(m.kelas)}</td>
+              <td>${aman(m.keterangan)}</td>
+              <td>${aman(m.gender)}</td>
+              <td>${aman(m.size)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <p class="total-label">Total ${members.length} member</p>
+  `;
+}
+
+function renderDatabaseRundown(data) {
+  const target = $('databaseRundown');
+  const groups = data.rundown || [];
+
+  if (!groups.length || !groups.some(g => (g.rows || []).length)) {
+    target.innerHTML =
+      '<div class="database-empty">Rundown belum di-update.</div>';
+    return;
+  }
+
+  target.innerHTML = groups.map(group => {
+    const rows = group.rows || [];
+    if (!rows.length) return '';
+
+    if (data.format === 'JEJE') {
+      return `
+        <div class="database-rundown-day">${aman(group.title || 'Rundown')}</div>
+        <div class="table-wrap">
+          <table class="database-table">
+            <thead>
+              <tr><th>NO.</th><th>TIME</th><th>ACTIVITY</th><th>PIC</th><th>PLACE</th><th>NOTES</th></tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td>${aman(r.no)}</td>
+                  <td>${aman(r.time)}</td>
+                  <td>${aman(r.activity)}</td>
+                  <td>${aman(r.pic)}</td>
+                  <td>${aman(r.place)}</td>
+                  <td>${aman(r.notes)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="database-rundown-day">${aman(group.title || 'Rundown')}</div>
+      <div class="table-wrap">
+        <table class="database-table">
+          <thead><tr><th>NO.</th><th>TIME</th><th>AGENDA</th><th>DURASI</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td>${aman(r.no)}</td>
+                <td>${aman(r.time)}</td>
+                <td>${aman(r.activity)}</td>
+                <td>${aman(r.duration)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }).join('');
+}
 
 function tampilError(error) {
   const pesan = aman(error.message || error);
 
   $('tabelData').innerHTML = `
-    <tr>
-      <td colspan="8" class="empty">
-        Gagal mengambil data: ${pesan}
-      </td>
-    </tr>
+    <tr><td colspan="8" class="empty">Gagal mengambil data: ${pesan}</td></tr>
   `;
 
-  $('kedatangan').innerHTML =
-    '<li>Data gagal dimuat</li>';
-
-  $('ongoing').innerHTML =
-    '<li>Data gagal dimuat</li>';
-
-  $('checkOut').innerHTML =
-    '<li>Data gagal dimuat</li>';
+  $('kedatangan').innerHTML = '<li>Data gagal dimuat</li>';
+  $('ongoing').innerHTML = '<li>Data gagal dimuat</li>';
+  $('checkOut').innerHTML = '<li>Data gagal dimuat</li>';
 }
-
 
 /* LOAD DATA DARI APPS SCRIPT MELALUI JSONP */
 async function mulai() {
   try {
-
     const data = await panggilAPI('data');
 
     if (data && data.success === false) {
-      throw new Error(
-        data.error || 'Apps Script mengembalikan error.'
-      );
+      throw new Error(data.error || 'Apps Script mengembalikan error.');
     }
 
     semua = data.baris || [];
     hariIni = data.hariIni || '';
 
     isiTahun();
+    isiFilterTahunDatabase();
+    perbaruiPilihanDatabase();
     tampilRingkasan();
     tampilCountdown();
     tampil();
@@ -1529,10 +1017,7 @@ async function mulai() {
   }
 }
 
-
 document.addEventListener('DOMContentLoaded', mulai);
-
 </script>
-
 </body>
 </html>
