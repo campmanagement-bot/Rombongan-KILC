@@ -392,7 +392,7 @@ dd {
   text-align: right;
 }
 
-/* TAMBAHAN TAMPILAN DETAIL POPUP */
+/* DETAIL TAMBAHAN */
 
 .detail-section {
   margin-top: 23px;
@@ -406,19 +406,42 @@ dd {
   padding-bottom: 10px;
 }
 
-.request-card {
+/* SATU PANEL UNTUK SEMUA REQUEST */
+
+.request-list {
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 13px;
-  margin-bottom: 10px;
+  padding: 0 13px;
   background: #fff;
 }
 
+.request-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.request-item:last-child {
+  border-bottom: none;
+}
+
+.request-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
 .request-number {
-  font-size: 10px;
-  font-weight: 800;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fef2f2;
   color: var(--red);
-  margin-bottom: 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .request-text {
@@ -426,15 +449,15 @@ dd {
   font-weight: 700;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  padding-top: 2px;
 }
 
 .request-meta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin-left: 33px;
+  margin-top: 9px;
 }
 
 .request-meta div {
@@ -442,14 +465,12 @@ dd {
 }
 
 .request-meta span {
-  display: block;
   color: var(--muted);
   font-size: 10px;
-  margin-bottom: 5px;
+  margin-right: 5px;
 }
 
 .request-meta strong {
-  display: block;
   font-size: 11px;
   overflow-wrap: anywhere;
 }
@@ -1024,29 +1045,52 @@ function buatDetailTambahan(data) {
   `;
 
   if (requests.length) {
-    bagianRequest += requests.map((item, index) => `
-      <div class="request-card">
-        <div class="request-number">
-          REQUEST ${index + 1}
-        </div>
+    bagianRequest += '<div class="request-list">';
 
-        <div class="request-text">
-          ${aman(item.request || '-')}
-        </div>
+    bagianRequest += requests.map((item, index) => {
+      const keterangan = String(item.keterangan || '').trim();
+      const pic = String(item.pic || '').trim();
 
-        <div class="request-meta">
-          <div>
-            <span>KETERANGAN</span>
-            <strong>${aman(item.keterangan || '-')}</strong>
+      let metadata = '';
+
+      if (keterangan || pic) {
+        metadata = '<div class="request-meta">';
+
+        if (keterangan) {
+          metadata += `
+            <div>
+              <span>Keterangan:</span>
+              <strong>${aman(keterangan)}</strong>
+            </div>
+          `;
+        }
+
+        if (pic) {
+          metadata += `
+            <div>
+              <span>PIC:</span>
+              <strong>${aman(pic)}</strong>
+            </div>
+          `;
+        }
+
+        metadata += '</div>';
+      }
+
+      return `
+        <div class="request-item">
+          <div class="request-content">
+            <div class="request-number">${index + 1}</div>
+            <div class="request-text">
+              ${aman(item.request || '-')}
+            </div>
           </div>
-
-          <div>
-            <span>PIC</span>
-            <strong>${aman(item.pic || '-')}</strong>
-          </div>
+          ${metadata}
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
+
+    bagianRequest += '</div>';
   } else {
     bagianRequest += `
       <div class="no-request">
