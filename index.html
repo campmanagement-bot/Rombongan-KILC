@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -189,7 +188,7 @@ dd{font-weight:700;text-align:right}
 </dialog>
 
 <script>
-  /* KONEKSI API APPS SCRIPT PERUSAHAAN */
+/* KONEKSI API APPS SCRIPT PERUSAHAAN */
 const API_URL = 'https://script.google.com/a/macros/languagecenter.id/s/AKfycbx64hm576VKSYq6lGe5TiRRaPlDabjB13OH5eaF-CWTqJDTa-04ZALcHgu3TerMOQkpWQ/exec';
 
 /* NAVIGASI DASHBOARD / DATABASE / CAMP */
@@ -838,7 +837,7 @@ function renderDatabase(data, rombongan) {
   $('databaseMessage').hidden = false;
   $('databaseMessage').className = 'database-status success';
   $('databaseMessage').textContent =
-    `${rombongan.nama} · Format ${data.format} · ${jumlahMember} member · ${jumlahRundown} agenda rundown.`;
+    `${rombongan.nama} · ${data.format} · ${jumlahMember} member · ${jumlahRundown} agenda rundown.`;
 
   $('databaseContent').hidden = false;
   renderDatabaseMember(data);
