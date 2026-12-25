@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROMBONGAN KILC</title>
 
+<link rel="preload" as="image" href="/logo.66d2914e32.webp">
+
 <style>
 :root {
   --red: #b91c1c;
@@ -435,7 +437,13 @@ dd {
 <div class="container">
 
   <header class="header">
-    <img id="logo" class="logo" alt="Logo perusahaan">
+    <img
+      id="logo"
+      class="logo"
+      src="/logo.66d2914e32.webp"
+      alt="Logo perusahaan"
+      fetchpriority="high"
+    >
     <h1>ROMBONGAN KILC</h1>
     <p>GROUP ARRIVAL & CHECK OUT MONITORING</p>
   </header>
@@ -1059,19 +1067,6 @@ async function mulai() {
 
   } catch (error) {
     tampilError(error);
-  }
-
-  try {
-    const hasilLogo = await panggilAPI('logo');
-
-    if (hasilLogo && hasilLogo.logo) {
-      $('logo').src = hasilLogo.logo;
-    } else {
-      throw new Error('Data logo tidak ditemukan.');
-    }
-
-  } catch (error) {
-    console.error('Logo gagal dimuat:', error);
   }
 }
 
