@@ -45,8 +45,6 @@ body {
   height: 100px;
   object-fit: contain;
   margin-bottom: 8px;
-
-  /* PERBAIKAN LOGO AGAR TETAP TERANG */
   background-color: #ffffff !important;
   color-scheme: only light;
   forced-color-adjust: none;
@@ -54,7 +52,6 @@ body {
   filter: none !important;
   mix-blend-mode: normal !important;
   isolation: isolate;
-
   padding: 8px;
   border-radius: 12px;
 }
@@ -393,6 +390,76 @@ dt {
 dd {
   font-weight: 700;
   text-align: right;
+}
+
+/* TAMBAHAN TAMPILAN DETAIL POPUP */
+
+.detail-section {
+  margin-top: 23px;
+}
+
+.detail-section h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--red);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.request-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.request-number {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--red);
+  margin-bottom: 7px;
+}
+
+.request-text {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.request-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.request-meta div {
+  min-width: 0;
+}
+
+.request-meta span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.request-meta strong {
+  display: block;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.no-request {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 9px;
 }
 
 @media(max-width: 900px) {
@@ -908,6 +975,96 @@ function tampil() {
   }).join('');
 }
 
+
+/* ==========================================
+   MEMBUAT BAGIAN DETAIL TAMBAHAN
+========================================== */
+
+function buatDetailTambahan(data) {
+  if (!data || !data.tersedia) {
+    return `
+      <div class="detail-section">
+        <h3>INFORMASI TAMBAHAN</h3>
+        <div class="no-request">
+          Tab detail sekolah belum ditemukan.
+        </div>
+      </div>
+    `;
+  }
+
+  const informasi = [
+    ['Tanggal kedatangan', data.kedatangan],
+    ['Jam kedatangan', data.jamKedatangan],
+    ['Tanggal kepulangan', data.kepulangan],
+    ['Jam kepulangan', data.jamKepulangan],
+    ['Laundry', data.laundry],
+    ['Camp Class', data.campClass],
+    ['Materi / Bulan', data.materiBulan]
+  ];
+
+  const bagianInformasi = `
+    <div class="detail-section">
+      <h3>INFORMASI TAMBAHAN</h3>
+      <dl>
+        ${informasi.map(([label, value]) => `
+          <dt>${aman(label)}</dt>
+          <dd>${aman(value || '-')}</dd>
+        `).join('')}
+      </dl>
+    </div>
+  `;
+
+  const requests = Array.isArray(data.requests)
+    ? data.requests
+    : [];
+
+  let bagianRequest = `
+    <div class="detail-section">
+      <h3>REQ TAMBAHAN / NOTE TAMBAHAN</h3>
+  `;
+
+  if (requests.length) {
+    bagianRequest += requests.map((item, index) => `
+      <div class="request-card">
+        <div class="request-number">
+          REQUEST ${index + 1}
+        </div>
+
+        <div class="request-text">
+          ${aman(item.request || '-')}
+        </div>
+
+        <div class="request-meta">
+          <div>
+            <span>KETERANGAN</span>
+            <strong>${aman(item.keterangan || '-')}</strong>
+          </div>
+
+          <div>
+            <span>PIC</span>
+            <strong>${aman(item.pic || '-')}</strong>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    bagianRequest += `
+      <div class="no-request">
+        Tidak ada request tambahan.
+      </div>
+    `;
+  }
+
+  bagianRequest += '</div>';
+
+  return bagianInformasi + bagianRequest;
+}
+
+
+/* ==========================================
+   POPUP DETAIL ROMBONGAN
+========================================== */
+
 function bukaDetail(index) {
   const r = semua[Number(index)];
   if (!r) return;
@@ -932,12 +1089,17 @@ function bukaDetail(index) {
     ['Goals program', r.goal]
   ];
 
-  $('isi').innerHTML = '<dl>' +
+  const bagianUtama = '<dl>' +
     detail.map(([label, value]) => `
       <dt>${aman(label)}</dt>
       <dd>${aman(value || '-')}</dd>
     `).join('') +
     '</dl>';
+
+  const bagianTambahan =
+    buatDetailTambahan(r.detailTambahan);
+
+  $('isi').innerHTML = bagianUtama + bagianTambahan;
 
   posisiScrollSebelumPopup =
     window.scrollY || window.pageYOffset || 0;
@@ -1059,6 +1221,7 @@ function tampilError(error) {
   $('ongoing').innerHTML = '<li>Data gagal dimuat</li>';
   $('checkOut').innerHTML = '<li>Data gagal dimuat</li>';
 }
+
 
 /* LOAD DATA DARI APPS SCRIPT MELALUI JSONP */
 async function mulai() {
