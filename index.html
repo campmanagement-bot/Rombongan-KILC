@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -483,6 +482,74 @@ dd {
   border-radius: 9px;
 }
 
+/* NAVIGASI MENU UTAMA */
+
+.main-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: #596174;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.nav-button:hover {
+  border-color: #f1b5b5;
+  transform: translateY(-1px);
+}
+
+.nav-button.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, .18);
+}
+
+.nav-button .nav-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.menu-page[hidden] {
+  display: none !important;
+}
+
+.coming-soon {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 42px 24px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.04);
+  text-align: center;
+}
+
+.coming-soon h2 {
+  margin: 0 0 9px;
+  font-size: 19px;
+}
+
+.coming-soon p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 @media(max-width: 900px) {
   .countdown-grid {
     grid-template-columns: 1fr 1fr;
@@ -495,6 +562,18 @@ dd {
 
 @media(max-width: 600px) {
   body { padding: 15px; }
+
+  .main-nav { gap: 7px; }
+
+  .nav-button {
+    min-height: 54px;
+    padding: 10px 5px;
+    gap: 5px;
+    flex-direction: column;
+    font-size: 11px;
+  }
+
+  .nav-button .nav-icon { font-size: 17px; }
 
   .header h1 { font-size: 23px; }
 
@@ -548,120 +627,170 @@ dd {
     <p>GROUP ARRIVAL & CHECK OUT MONITORING</p>
   </header>
 
-  <section class="summary-grid">
-    <div class="summary">
-      <div class="summary-label">UPCOMING ROMBONGAN BULAN INI</div>
-      <div class="summary-number" id="jumlahBulan">0</div>
-      <div class="summary-note" id="namaBulan"></div>
-    </div>
+  <nav class="main-nav" aria-label="Menu utama">
+    <button type="button" class="nav-button active" data-menu="dashboard" aria-pressed="true" onclick="pilihMenu('dashboard')">
+      <span class="nav-icon" aria-hidden="true">▦</span>
+      <span>Dashboard</span>
+    </button>
 
-    <div class="summary">
-      <div class="summary-label">UPCOMING ROMBONGAN BULAN DEPAN</div>
-      <div class="summary-number next-month" id="jumlahBulanDepan">0</div>
-      <div class="summary-note" id="namaBulanDepan"></div>
-    </div>
-  </section>
+    <button type="button" class="nav-button" data-menu="database" aria-pressed="false" onclick="pilihMenu('database')">
+      <span class="nav-icon" aria-hidden="true">▤</span>
+      <span>Database</span>
+    </button>
 
-  <section class="countdown-grid">
-    <div class="countdown-card">
-      <h3>COUNTDOWN KEDATANGAN</h3>
-      <div class="countdown-subtitle">
-        Rombongan yang akan check-in dalam H-7 sampai hari H
+    <button type="button" class="nav-button" data-menu="camp" aria-pressed="false" onclick="pilihMenu('camp')">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      <span>Camp</span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- MENU DASHBOARD -->
+    <section id="dashboardPage" class="menu-page">
+
+      <section class="summary-grid">
+        <div class="summary">
+          <div class="summary-label">UPCOMING ROMBONGAN BULAN INI</div>
+          <div class="summary-number" id="jumlahBulan">0</div>
+          <div class="summary-note" id="namaBulan"></div>
+        </div>
+
+        <div class="summary">
+          <div class="summary-label">UPCOMING ROMBONGAN BULAN DEPAN</div>
+          <div class="summary-number next-month" id="jumlahBulanDepan">0</div>
+          <div class="summary-note" id="namaBulanDepan"></div>
+        </div>
+      </section>
+
+      <section class="countdown-grid">
+        <div class="countdown-card">
+          <h3>COUNTDOWN KEDATANGAN</h3>
+          <div class="countdown-subtitle">
+            Rombongan yang akan check-in dalam H-7 sampai hari H
+          </div>
+          <ul class="countdown-list" id="kedatangan">
+            <li>Memuat data...</li>
+          </ul>
+        </div>
+
+        <div class="countdown-card">
+          <h3>ON GOING</h3>
+          <div class="countdown-subtitle">
+            Rombongan yang sudah check-in dan check-out masih lebih dari 7 hari
+          </div>
+          <ul class="countdown-list" id="ongoing">
+            <li>Memuat data...</li>
+          </ul>
+        </div>
+
+        <div class="countdown-card">
+          <h3>COUNTDOWN CHECK OUT</h3>
+          <div class="countdown-subtitle">
+            Rombongan yang sudah check-in dan check-out dalam H-7 sampai hari H
+          </div>
+          <ul class="countdown-list" id="checkOut">
+            <li>Memuat data...</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="filter-card">
+        <div class="filter-grid">
+
+          <div class="filter-group">
+            <label for="tahun">TAHUN</label>
+            <select id="tahun" onchange="tampil()">
+              <option value="">Semua Tahun</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="kategori">KATEGORI</label>
+            <select id="kategori" onchange="tampil()">
+              <option value="UPCOMING">UPCOMING</option>
+              <option value="ON GOING">ON GOING</option>
+              <option value="CHECK OUT">CHECK OUT</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="bulan">BULAN</label>
+            <select id="bulan" onchange="tampil()">
+              <option value="">Semua Bulan</option>
+              <option value="01">Januari</option>
+              <option value="02">Februari</option>
+              <option value="03">Maret</option>
+              <option value="04">April</option>
+              <option value="05">Mei</option>
+              <option value="06">Juni</option>
+              <option value="07">Juli</option>
+              <option value="08">Agustus</option>
+              <option value="09">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Desember</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="table-card">
+        <div class="table-heading">
+          <h3 id="judulTabel">DAFTAR UPCOMING ROMBONGAN</h3>
+          <span class="total-label" id="totalData">0 rombongan</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NO</th>
+                <th>NAMA INSTANSI</th>
+                <th>PROGRAM</th>
+                <th>CHECK-IN</th>
+                <th>CHECK-OUT</th>
+                <th>PESERTA</th>
+                <th>CAMP</th>
+                <th>DETAIL</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabelData">
+              <tr>
+                <td colspan="8" class="loading">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- MENU DATABASE -->
+    <section id="databasePage" class="menu-page" hidden>
+      <div class="coming-soon">
+        <h2>DATABASE</h2>
+        <p>
+          Area Database. Dropdown tahun, bulan, nama rombongan,
+          data member, dan rundown akan kita tambahkan pada tahap berikutnya.
+        </p>
       </div>
-      <ul class="countdown-list" id="kedatangan">
-        <li>Memuat data...</li>
-      </ul>
-    </div>
+    </section>
 
-    <div class="countdown-card">
-      <h3>ON GOING</h3>
-      <div class="countdown-subtitle">
-        Rombongan yang sudah check-in dan check-out masih lebih dari 7 hari
+    <!-- MENU CAMP -->
+    <section id="campPage" class="menu-page" hidden>
+      <div class="coming-soon">
+        <h2>CAMP</h2>
+        <p>
+          Area Camp. Informasi rombongan, pilihan camp, ringkasan kamar
+          dan slot, serta rekap kamar akan kita tambahkan pada tahap berikutnya.
+        </p>
       </div>
-      <ul class="countdown-list" id="ongoing">
-        <li>Memuat data...</li>
-      </ul>
-    </div>
+    </section>
 
-    <div class="countdown-card">
-      <h3>COUNTDOWN CHECK OUT</h3>
-      <div class="countdown-subtitle">
-        Rombongan yang sudah check-in dan check-out dalam H-7 sampai hari H
-      </div>
-      <ul class="countdown-list" id="checkOut">
-        <li>Memuat data...</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="filter-card">
-    <div class="filter-grid">
-      <div class="filter-group">
-        <label for="tahun">TAHUN</label>
-        <select id="tahun" onchange="tampil()">
-          <option value="">Semua Tahun</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="kategori">KATEGORI</label>
-        <select id="kategori" onchange="tampil()">
-          <option value="UPCOMING">UPCOMING</option>
-          <option value="ON GOING">ON GOING</option>
-          <option value="CHECK OUT">CHECK OUT</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="bulan">BULAN</label>
-        <select id="bulan" onchange="tampil()">
-          <option value="">Semua Bulan</option>
-          <option value="01">Januari</option>
-          <option value="02">Februari</option>
-          <option value="03">Maret</option>
-          <option value="04">April</option>
-          <option value="05">Mei</option>
-          <option value="06">Juni</option>
-          <option value="07">Juli</option>
-          <option value="08">Agustus</option>
-          <option value="09">September</option>
-          <option value="10">Oktober</option>
-          <option value="11">November</option>
-          <option value="12">Desember</option>
-        </select>
-      </div>
-    </div>
-  </section>
-
-  <section class="table-card">
-    <div class="table-heading">
-      <h3 id="judulTabel">DAFTAR UPCOMING ROMBONGAN</h3>
-      <span class="total-label" id="totalData">0 rombongan</span>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>NO</th>
-            <th>NAMA INSTANSI</th>
-            <th>PROGRAM</th>
-            <th>CHECK-IN</th>
-            <th>CHECK-OUT</th>
-            <th>PESERTA</th>
-            <th>CAMP</th>
-            <th>DETAIL</th>
-          </tr>
-        </thead>
-        <tbody id="tabelData">
-          <tr>
-            <td colspan="8" class="loading">Memuat data...</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
+  </main>
 </div>
 
 <dialog id="detail">
@@ -674,8 +803,34 @@ dd {
 </dialog>
 
 <script>
+
 /* KONEKSI API APPS SCRIPT PERUSAHAAN */
 const API_URL = 'https://script.google.com/a/macros/languagecenter.id/s/AKfycbx64hm576VKSYq6lGe5TiRRaPlDabjB13OH5eaF-CWTqJDTa-04ZALcHgu3TerMOQkpWQ/exec';
+
+
+/* NAVIGASI DASHBOARD / DATABASE / CAMP */
+function pilihMenu(menu) {
+  const halaman = {
+    dashboard: $('dashboardPage'),
+    database: $('databasePage'),
+    camp: $('campPage')
+  };
+
+  if (!halaman[menu]) return;
+
+  Object.keys(halaman).forEach(nama => {
+    const aktif = nama === menu;
+    halaman[nama].hidden = !aktif;
+
+    const tombol = document.querySelector('[data-menu="' + nama + '"]');
+
+    if (tombol) {
+      tombol.classList.toggle('active', aktif);
+      tombol.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+    }
+  });
+}
+
 
 let semua = [];
 let hariIni = '';
@@ -683,9 +838,11 @@ let posisiScrollSebelumPopup = 0;
 
 const $ = id => document.getElementById(id);
 
+
 /* MEMANGGIL API MENGGUNAKAN JSONP */
 function panggilAPI(action) {
   return new Promise((resolve, reject) => {
+
     const callbackName =
       'kilcCallback_' + action + '_' +
       Date.now() + '_' +
@@ -695,6 +852,7 @@ function panggilAPI(action) {
 
     const bersihkan = () => {
       delete window[callbackName];
+
       if (script.parentNode) {
         script.parentNode.removeChild(script);
       }
@@ -707,6 +865,7 @@ function panggilAPI(action) {
 
     script.onerror = function() {
       bersihkan();
+
       reject(new Error(
         'Tidak dapat terhubung ke Apps Script. Periksa URL dan izin deployment.'
       ));
@@ -722,6 +881,7 @@ function panggilAPI(action) {
   });
 }
 
+
 function aman(value) {
   return String(value == null ? '' : value)
     .replace(/&/g, '&amp;')
@@ -730,6 +890,7 @@ function aman(value) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
+
 
 function tanggal(value) {
   if (!value) return '-';
@@ -748,6 +909,7 @@ function tanggal(value) {
     namaBulan[Number(p[1]) - 1] + ' ' + p[0];
 }
 
+
 function selisih(value) {
   if (!value || !hariIni) return null;
 
@@ -756,6 +918,7 @@ function selisih(value) {
 
   return Math.round((b - a) / 86400000);
 }
+
 
 function tampilRingkasan() {
   if (!hariIni) return;
@@ -770,6 +933,7 @@ function tampilRingkasan() {
   );
 
   const tahunDepan = String(tanggalBulanDepan.getFullYear());
+
   const bulanDepan = String(
     tanggalBulanDepan.getMonth() + 1
   ).padStart(2, '0');
@@ -803,6 +967,7 @@ function tampilRingkasan() {
     namaBulan[Number(bulanDepan) - 1] + ' ' + tahunDepan;
 }
 
+
 function isiTahun() {
   const tahunSelect = $('tahun');
   const tahunLama = tahunSelect.value;
@@ -825,12 +990,16 @@ function isiTahun() {
   }
 }
 
+
 function dataKedatangan() {
   return semua.filter(r => {
     const hMasuk = selisih(r.masuk);
+
     return hMasuk !== null && hMasuk >= 0 && hMasuk <= 7;
+
   }).sort((a, b) => a.masuk.localeCompare(b.masuk));
 }
+
 
 function dataOngoing() {
   return semua.filter(r => {
@@ -841,8 +1010,10 @@ function dataOngoing() {
       hKeluar !== null &&
       hMasuk < 0 &&
       hKeluar > 7;
+
   }).sort((a, b) => a.keluar.localeCompare(b.keluar));
 }
+
 
 function dataCheckOut() {
   return semua.filter(r => {
@@ -854,8 +1025,10 @@ function dataCheckOut() {
       hMasuk < 0 &&
       hKeluar >= 0 &&
       hKeluar <= 7;
+
   }).sort((a, b) => a.keluar.localeCompare(b.keluar));
 }
+
 
 function buatList(data, jenis) {
   if (!data.length) {
@@ -863,12 +1036,14 @@ function buatList(data, jenis) {
   }
 
   return data.map(r => {
+
     const index = semua.indexOf(r);
     let badge = '';
     let info = '';
 
     if (jenis === 'masuk') {
       const h = selisih(r.masuk);
+
       badge = h === 0 ? 'HARI INI' : 'H-' + h;
       info = 'Check-in: ' + tanggal(r.masuk);
     }
@@ -880,6 +1055,7 @@ function buatList(data, jenis) {
 
     if (jenis === 'keluar') {
       const h = selisih(r.keluar);
+
       badge = h === 0 ? 'HARI INI' : 'H-' + h;
       info = 'Check-out: ' + tanggal(r.keluar);
     }
@@ -891,26 +1067,38 @@ function buatList(data, jenis) {
     return `
       <li>
         <span class="${classBadge}">${aman(badge)}</span>
+
         <button type="button" class="link" data-id="${index}">
           ${aman(r.nama)}
         </button>
+
         <small>${aman(info)}</small>
       </li>
     `;
+
   }).join('');
 }
 
+
 function tampilCountdown() {
-  $('kedatangan').innerHTML = buatList(dataKedatangan(), 'masuk');
-  $('ongoing').innerHTML = buatList(dataOngoing(), 'ongoing');
-  $('checkOut').innerHTML = buatList(dataCheckOut(), 'keluar');
+  $('kedatangan').innerHTML =
+    buatList(dataKedatangan(), 'masuk');
+
+  $('ongoing').innerHTML =
+    buatList(dataOngoing(), 'ongoing');
+
+  $('checkOut').innerHTML =
+    buatList(dataCheckOut(), 'keluar');
 }
+
 
 function hitungKategori() {
   const kategori = $('kategori').value;
 
   if (kategori === 'UPCOMING') {
-    return semua.filter(r => r.masuk && r.masuk >= hariIni);
+    return semua.filter(r =>
+      r.masuk && r.masuk >= hariIni
+    );
   }
 
   if (kategori === 'ON GOING') {
@@ -922,8 +1110,11 @@ function hitungKategori() {
     );
   }
 
-  return semua.filter(r => r.keluar && r.keluar < hariIni);
+  return semua.filter(r =>
+    r.keluar && r.keluar < hariIni
+  );
 }
+
 
 function tampil() {
   const kategori = $('kategori').value;
@@ -954,14 +1145,20 @@ function tampil() {
   );
 
   if (kategori === 'UPCOMING') {
-    $('judulTabel').textContent = 'DAFTAR UPCOMING ROMBONGAN';
+    $('judulTabel').textContent =
+      'DAFTAR UPCOMING ROMBONGAN';
+
   } else if (kategori === 'ON GOING') {
-    $('judulTabel').textContent = 'DAFTAR ROMBONGAN ON GOING';
+    $('judulTabel').textContent =
+      'DAFTAR ROMBONGAN ON GOING';
+
   } else {
-    $('judulTabel').textContent = 'DAFTAR ROMBONGAN CHECK OUT';
+    $('judulTabel').textContent =
+      'DAFTAR ROMBONGAN CHECK OUT';
   }
 
-  $('totalData').textContent = hasil.length + ' rombongan';
+  $('totalData').textContent =
+    hasil.length + ' rombongan';
 
   if (!hasil.length) {
     $('tabelData').innerHTML = `
@@ -971,10 +1168,12 @@ function tampil() {
         </td>
       </tr>
     `;
+
     return;
   }
 
   $('tabelData').innerHTML = hasil.map((r, i) => {
+
     const index = semua.indexOf(r);
 
     return `
@@ -993,6 +1192,7 @@ function tampil() {
         </td>
       </tr>
     `;
+
   }).join('');
 }
 
@@ -1006,6 +1206,7 @@ function buatDetailTambahan(data) {
     return `
       <div class="detail-section">
         <h3>INFORMASI TAMBAHAN</h3>
+
         <div class="no-request">
           Tab detail sekolah belum ditemukan.
         </div>
@@ -1026,6 +1227,7 @@ function buatDetailTambahan(data) {
   const bagianInformasi = `
     <div class="detail-section">
       <h3>INFORMASI TAMBAHAN</h3>
+
       <dl>
         ${informasi.map(([label, value]) => `
           <dt>${aman(label)}</dt>
@@ -1048,8 +1250,12 @@ function buatDetailTambahan(data) {
     bagianRequest += '<div class="request-list">';
 
     bagianRequest += requests.map((item, index) => {
-      const keterangan = String(item.keterangan || '').trim();
-      const pic = String(item.pic || '').trim();
+
+      const keterangan =
+        String(item.keterangan || '').trim();
+
+      const pic =
+        String(item.pic || '').trim();
 
       let metadata = '';
 
@@ -1079,18 +1285,24 @@ function buatDetailTambahan(data) {
 
       return `
         <div class="request-item">
+
           <div class="request-content">
             <div class="request-number">${index + 1}</div>
+
             <div class="request-text">
               ${aman(item.request || '-')}
             </div>
           </div>
+
           ${metadata}
+
         </div>
       `;
+
     }).join('');
 
     bagianRequest += '</div>';
+
   } else {
     bagianRequest += `
       <div class="no-request">
@@ -1111,6 +1323,7 @@ function buatDetailTambahan(data) {
 
 function bukaDetail(index) {
   const r = semua[Number(index)];
+
   if (!r) return;
 
   $('judulDetail').textContent = r.nama;
@@ -1134,16 +1347,19 @@ function bukaDetail(index) {
   ];
 
   const bagianUtama = '<dl>' +
+
     detail.map(([label, value]) => `
       <dt>${aman(label)}</dt>
       <dd>${aman(value || '-')}</dd>
     `).join('') +
+
     '</dl>';
 
   const bagianTambahan =
     buatDetailTambahan(r.detailTambahan);
 
-  $('isi').innerHTML = bagianUtama + bagianTambahan;
+  $('isi').innerHTML =
+    bagianUtama + bagianTambahan;
 
   posisiScrollSebelumPopup =
     window.scrollY || window.pageYOffset || 0;
@@ -1162,6 +1378,7 @@ function bukaDetail(index) {
   $('isi').scrollTop = 0;
 }
 
+
 function pulihkanScrollHalaman() {
   document.documentElement.style.overflow = '';
   document.documentElement.style.overscrollBehavior = '';
@@ -1176,19 +1393,23 @@ function pulihkanScrollHalaman() {
   window.scrollTo(0, posisiScrollSebelumPopup);
 }
 
+
 function tutupDetail() {
   if ($('detail').open) {
     $('detail').close();
   }
 }
 
+
 const areaPopup = $('isi');
 let posisiSentuhAwal = 0;
+
 
 areaPopup.addEventListener('wheel', function(e) {
   const elemen = this;
 
   const mentokAtas = elemen.scrollTop <= 0;
+
   const mentokBawah =
     Math.ceil(elemen.scrollTop + elemen.clientHeight) >=
     elemen.scrollHeight;
@@ -1203,13 +1424,16 @@ areaPopup.addEventListener('wheel', function(e) {
     e.preventDefault();
     e.stopPropagation();
   }
+
 }, { passive: false });
+
 
 areaPopup.addEventListener('touchstart', function(e) {
   if (e.touches.length === 1) {
     posisiSentuhAwal = e.touches[0].clientY;
   }
 }, { passive: true });
+
 
 areaPopup.addEventListener('touchmove', function(e) {
   if (e.touches.length !== 1) return;
@@ -1218,6 +1442,7 @@ areaPopup.addEventListener('touchmove', function(e) {
   const pergerakan = posisiSekarang - posisiSentuhAwal;
 
   const mentokAtas = this.scrollTop <= 0;
+
   const mentokBawah =
     Math.ceil(this.scrollTop + this.clientHeight) >=
     this.scrollHeight;
@@ -1234,21 +1459,28 @@ areaPopup.addEventListener('touchmove', function(e) {
   }
 
   posisiSentuhAwal = posisiSekarang;
+
 }, { passive: false });
+
 
 $('detail').addEventListener('close', pulihkanScrollHalaman);
 
+
 document.addEventListener('click', function(e) {
   const tombol = e.target.closest('[data-id]');
+
   if (!tombol) return;
+
   bukaDetail(tombol.dataset.id);
 });
+
 
 $('detail').addEventListener('click', function(e) {
   if (e.target === $('detail')) {
     tutupDetail();
   }
 });
+
 
 function tampilError(error) {
   const pesan = aman(error.message || error);
@@ -1261,19 +1493,27 @@ function tampilError(error) {
     </tr>
   `;
 
-  $('kedatangan').innerHTML = '<li>Data gagal dimuat</li>';
-  $('ongoing').innerHTML = '<li>Data gagal dimuat</li>';
-  $('checkOut').innerHTML = '<li>Data gagal dimuat</li>';
+  $('kedatangan').innerHTML =
+    '<li>Data gagal dimuat</li>';
+
+  $('ongoing').innerHTML =
+    '<li>Data gagal dimuat</li>';
+
+  $('checkOut').innerHTML =
+    '<li>Data gagal dimuat</li>';
 }
 
 
 /* LOAD DATA DARI APPS SCRIPT MELALUI JSONP */
 async function mulai() {
   try {
+
     const data = await panggilAPI('data');
 
     if (data && data.success === false) {
-      throw new Error(data.error || 'Apps Script mengembalikan error.');
+      throw new Error(
+        data.error || 'Apps Script mengembalikan error.'
+      );
     }
 
     semua = data.baris || [];
@@ -1289,7 +1529,9 @@ async function mulai() {
   }
 }
 
+
 document.addEventListener('DOMContentLoaded', mulai);
+
 </script>
 
 </body>
