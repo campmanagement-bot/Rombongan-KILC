@@ -109,17 +109,24 @@ dd{font-weight:700;text-align:right}
 .camp-stat-number.green{color:var(--green)}
 .camp-stat-number.red{color:var(--red)}
 .camp-stat-number.orange{color:#c07813}
-.camp-comparison{background:#f8fafc;border-radius:12px;padding:17px;margin-top:15px}
-.camp-comparison-row{display:flex;justify-content:space-between;gap:15px;padding:7px 0;font-size:13px}
-.camp-comparison-row strong{white-space:nowrap}
-.camp-result{border-top:1px solid var(--border);margin-top:8px;padding-top:12px;font-size:14px;font-weight:800}
 .camp-table{min-width:850px;border-collapse:collapse}
 .camp-table th,.camp-table td{border:1px solid #dfe3eb;padding:10px 9px;font-size:11px}
 .camp-table th{background:#f1f3f7;color:#3d4658}
 .camp-table td{white-space:nowrap}
 .camp-table tbody tr:hover{background:#fffafa}
 .camp-room-cell{font-weight:700}
-.camp-status-cell{font-weight:700}
+.camp-status-cell{font-weight:800}
+
+/* WARNA STATUS ROOM RECAP */
+.camp-status-cell.status-tutor{background:#dbeafe;color:#1d4ed8}
+.camp-status-cell.status-available{background:#dcfce7;color:#166534}
+.camp-status-cell.status-cleaning{background:#fef3c7;color:#92400e}
+.camp-status-cell.status-taken{background:#fee2e2;color:#991b1b}
+.camp-status-cell.status-last-week{background:#e0f2fe;color:#075985}
+.camp-status-cell.status-checkout{background:#ede9fe;color:#6d28d9}
+.camp-status-cell.status-not-members{background:#f1d5cb;color:#7c2d12}
+.camp-status-cell.status-other{background:#f1f3f7;color:#475569}
+
 .camp-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
 .camp-empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
 @media(max-width:1100px){
@@ -246,9 +253,9 @@ dd{font-weight:700;text-align:right}
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>NO</th><th>NAMA INSTANSI</th><th>PROGRAM</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>PESERTA</th><th>CAMP</th><th>DETAIL</th></tr>
+        <tr><th>NO</th><th>NAMA INSTANSI</th><th>PROGRAM</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>DURASI</th><th>PESERTA</th><th>CAMP</th><th>DETAIL</th></tr>
       </thead>
-      <tbody id="tabelData"><tr><td colspan="8" class="loading">Memuat data...</td></tr></tbody>
+      <tbody id="tabelData"><tr><td colspan="9" class="loading">Memuat data...</td></tr></tbody>
     </table>
   </div>
 </section>
@@ -351,7 +358,6 @@ dd{font-weight:700;text-align:right}
   <section class="camp-panel">
     <h3 class="camp-title">RINGKASAN SLOT</h3>
     <div class="camp-stat-grid" id="campRingkasanSlot"></div>
-    <div id="campPerbandingan"></div>
   </section>
 
   <section class="camp-panel">
@@ -461,7 +467,7 @@ function aman(value) {
 function tanggal(value) {
   if (!value) return '-';
 
-  const p = value.split('-');
+  const p = String(value).split('-');
   if (p.length !== 3) return value;
 
   const namaBulan = [
@@ -472,6 +478,54 @@ function tanggal(value) {
 
   return Number(p[2]) + ' ' +
     namaBulan[Number(p[1])-1] + ' ' + p[0];
+}
+
+/* DURASI PROGRAM: SIKLUS MINGGU SAMPAI SABTU */
+function tanggalLokal(value) {
+  if (!value) return null;
+
+  const bagian = String(value).split('-');
+  if (bagian.length !== 3) return null;
+
+  const tahun = Number(bagian[0]);
+  const bulan = Number(bagian[1]);
+  const hari = Number(bagian[2]);
+
+  const hasil = new Date(tahun,bulan-1,hari);
+
+  if (
+    hasil.getFullYear() !== tahun ||
+    hasil.getMonth() !== bulan-1 ||
+    hasil.getDate() !== hari
+  ) return null;
+
+  return hasil;
+}
+
+function durasiMingguSabtu(masuk,keluar) {
+  const awal = tanggalLokal(masuk);
+  const akhir = tanggalLokal(keluar);
+
+  if (!awal || !akhir || akhir < awal) return '-';
+
+  let jumlahSabtu = 0;
+  const tanggalHitung = new Date(
+    awal.getFullYear(),
+    awal.getMonth(),
+    awal.getDate()
+  );
+
+  while (tanggalHitung <= akhir) {
+    if (tanggalHitung.getDay() === 6) {
+      jumlahSabtu++;
+    }
+
+    tanggalHitung.setDate(tanggalHitung.getDate()+1);
+  }
+
+  jumlahSabtu = Math.max(1,jumlahSabtu);
+
+  return jumlahSabtu + ' minggu';
 }
 
 function selisih(value) {
@@ -663,7 +717,7 @@ function tampil() {
 
   if (!hasil.length) {
     $('tabelData').innerHTML =
-      '<tr><td colspan="8" class="empty">Tidak ada data rombongan.</td></tr>';
+      '<tr><td colspan="9" class="empty">Tidak ada data rombongan.</td></tr>';
     return;
   }
 
@@ -677,6 +731,7 @@ function tampil() {
         <td><span class="status">${aman(r.program)}</span></td>
         <td>${aman(tanggal(r.masuk))}</td>
         <td>${aman(tanggal(r.keluar))}</td>
+        <td>${aman(durasiMingguSabtu(r.masuk,r.keluar))}</td>
         <td>${aman(r.peserta)}</td>
         <td>${aman(r.camp || '-')}</td>
         <td><button type="button" class="link" data-id="${index}">Lihat detail</button></td>
@@ -777,7 +832,7 @@ function bukaDetail(index) {
     ['Program',r.program],
     ['Status',r.status],
     ['CS',r.cs],
-    ['Durasi',r.durasi + ' hari'],
+    ['Durasi program',durasiMingguSabtu(r.masuk,r.keluar)],
     ['Check-in',tanggal(r.masuk)],
     ['Check-out',tanggal(r.keluar)],
     ['Peserta putra',r.pesertaPa],
@@ -1238,6 +1293,7 @@ function tampilInfoRombonganCamp() {
     ['Program',r.program],
     ['Check-in',tanggal(r.masuk)],
     ['Check-out',tanggal(r.keluar)],
+    ['Durasi program',durasiMingguSabtu(r.masuk,r.keluar)],
     ['Peserta PA',r.pesertaPa],
     ['Peserta PI',r.pesertaPi],
     ['Pendamping PA',r.dampingPa],
@@ -1283,64 +1339,21 @@ function renderRingkasanCamp(ringkasan) {
     buatKartuCamp('Slot LAST WEEK',k.slotLastWeek || 0,'orange');
 }
 
-function renderPerbandinganCamp() {
-  const r = rombonganCampAktif;
-  const k = dataCampAktif && dataCampAktif.ringkasan;
+/* MENENTUKAN WARNA STATUS ROOM RECAP */
+function kelasStatusCamp(status) {
+  const nilai = String(status || '').trim().toUpperCase();
 
-  if (!r || !k) {
-    $('campPerbandingan').innerHTML = '';
-    return;
-  }
+  const daftarKelas = {
+    'TUTOR':'status-tutor',
+    'AVAILABLE':'status-available',
+    'NEEDS CLEANING':'status-cleaning',
+    'TAKEN':'status-taken',
+    'LAST WEEK':'status-last-week',
+    'CHECK OUT':'status-checkout',
+    'NOT FOR MEMBERS':'status-not-members'
+  };
 
-  const kebutuhan = Number(r.total) || 0;
-  const available = Number(k.slotAvailable) || 0;
-  const cleaning = Number(k.slotNeedsCleaning) || 0;
-  const setelahCleaning = available + cleaning;
-  const selisihAvailable = available - kebutuhan;
-  const selisihSetelahCleaning = setelahCleaning - kebutuhan;
-
-  $('campPerbandingan').innerHTML = `
-    <div class="camp-comparison">
-      <h3 class="camp-title">PERBANDINGAN KEBUTUHAN DAN KAPASITAS</h3>
-      <div class="camp-comparison-row">
-        <span>Kebutuhan rombongan (peserta + pendamping)</span>
-        <strong>${kebutuhan} slot</strong>
-      </div>
-      <div class="camp-comparison-row">
-        <span>Slot Available saat ini</span>
-        <strong>${available} slot</strong>
-      </div>
-      <div class="camp-comparison-row">
-        <span>Slot Needs Cleaning</span>
-        <strong>${cleaning} slot</strong>
-      </div>
-      <div class="camp-comparison-row">
-        <span>Slot LAST WEEK</span>
-        <strong>${Number(k.slotLastWeek) || 0} slot</strong>
-      </div>
-      <div class="camp-comparison-row">
-        <span>Potensi slot setelah cleaning</span>
-        <strong>${setelahCleaning} slot</strong>
-      </div>
-      <div class="camp-comparison-row camp-result">
-        <span>Selisih dengan slot Available</span>
-        <strong style="color:${selisihAvailable >= 0 ? '#16803c' : '#b91c1c'}">
-          ${selisihAvailable > 0 ? '+' : ''}${selisihAvailable} slot
-        </strong>
-      </div>
-      <div class="camp-comparison-row">
-        <span>Selisih setelah cleaning</span>
-        <strong style="color:${selisihSetelahCleaning >= 0 ? '#16803c' : '#b91c1c'}">
-          ${selisihSetelahCleaning > 0 ? '+' : ''}${selisihSetelahCleaning} slot
-        </strong>
-      </div>
-      <div class="camp-note">
-        Perbandingan ini merupakan perkiraan kapasitas total.
-        Slot LAST WEEK ditampilkan terpisah dan tidak dimasukkan ke slot Available.
-        Kesesuaian penempatan putra dan putri tetap perlu diperiksa berdasarkan camp yang dipilih.
-      </div>
-    </div>
-  `;
+  return daftarKelas[nilai] || 'status-other';
 }
 
 function renderRoomRecap(data) {
@@ -1372,7 +1385,7 @@ function renderRoomRecap(data) {
             <tr>
               <td class="camp-room-cell">${aman(row.kamar)}</td>
               <td>${aman(row.kuota)}</td>
-              <td class="camp-status-cell">${aman(row.status)}</td>
+              <td class="camp-status-cell ${kelasStatusCamp(row.status)}">${aman(row.status)}</td>
               <td>${aman(row.nama)}</td>
               <td>${aman(row.program)}</td>
               <td>${aman(row.finish)}</td>
@@ -1425,7 +1438,6 @@ async function muatCampTerpilih() {
 
     tampilInfoRombonganCamp();
     renderRingkasanCamp(hasil.ringkasan);
-    renderPerbandinganCamp();
     renderRoomRecap(hasil);
 
   } catch(error) {
@@ -1452,7 +1464,7 @@ function tampilError(error) {
   const pesan = aman(error.message || error);
 
   $('tabelData').innerHTML =
-    `<tr><td colspan="8" class="empty">Gagal mengambil data: ${pesan}</td></tr>`;
+    `<tr><td colspan="9" class="empty">Gagal mengambil data: ${pesan}</td></tr>`;
 
   $('kedatangan').innerHTML = '<li>Data gagal dimuat</li>';
   $('ongoing').innerHTML = '<li>Data gagal dimuat</li>';
