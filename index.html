@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -103,12 +102,13 @@ dd{font-weight:700;text-align:right}
 .camp-info-item{background:#f8fafc;border-radius:10px;padding:13px;min-width:0}
 .camp-info-label{font-size:11px;color:var(--muted);margin-bottom:6px}
 .camp-info-value{font-size:15px;font-weight:800;overflow-wrap:anywhere}
-.camp-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.camp-stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .camp-stat{border:1px solid var(--border);border-radius:11px;padding:15px;min-width:0}
 .camp-stat-label{font-size:11px;color:var(--muted);line-height:1.4;min-height:30px}
 .camp-stat-number{font-size:29px;font-weight:800;margin-top:6px;color:var(--text)}
 .camp-stat-number.green{color:var(--green)}
 .camp-stat-number.red{color:var(--red)}
+.camp-stat-number.orange{color:#c07813}
 .camp-comparison{background:#f8fafc;border-radius:12px;padding:17px;margin-top:15px}
 .camp-comparison-row{display:flex;justify-content:space-between;gap:15px;padding:7px 0;font-size:13px}
 .camp-comparison-row strong{white-space:nowrap}
@@ -122,6 +122,9 @@ dd{font-weight:700;text-align:right}
 .camp-status-cell{font-weight:700}
 .camp-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
 .camp-empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:1100px){
+ .camp-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:900px){
  .countdown-grid{grid-template-columns:1fr 1fr}
  .countdown-card:last-child{grid-column:1/-1}
@@ -172,7 +175,7 @@ dd{font-weight:700;text-align:right}
 
 <main>
 
-<!-- ================= DASHBOARD ================= -->
+<!-- DASHBOARD -->
 <section id="dashboardPage" class="menu-page">
 
 <section class="summary-grid">
@@ -251,7 +254,7 @@ dd{font-weight:700;text-align:right}
 </section>
 </section>
 
-<!-- ================= DATABASE ================= -->
+<!-- DATABASE -->
 <section id="databasePage" class="menu-page" hidden>
 
 <section class="database-filters">
@@ -287,7 +290,7 @@ dd{font-weight:700;text-align:right}
 </div>
 </section>
 
-<!-- ================= CAMP ================= -->
+<!-- CAMP -->
 <section id="campPage" class="menu-page" hidden>
 
 <section class="camp-filters">
@@ -359,7 +362,7 @@ dd{font-weight:700;text-align:right}
     <div id="campRoomRecap"></div>
     <div class="camp-note">
       Data Room Recap mengikuti baris pada sheet MEMBER DATA.
-      Kolom yang ditampilkan adalah A, B, C, D, G, dan K.
+      Kolom yang ditampilkan adalah KAMAR, KUOTA, STATUS, NAMA, PROGRAM, dan FINISH.
       Urutan baris dan isi status tidak diubah.
     </div>
   </section>
@@ -1269,13 +1272,15 @@ function renderRingkasanCamp(ringkasan) {
     buatKartuCamp('Jumlah Kamar',k.jumlahKamar || 0) +
     buatKartuCamp('Kamar Dipakai',k.kamarDipakai || 0) +
     buatKartuCamp('Kamar Available',k.kamarAvailable || 0,'green') +
-    buatKartuCamp('Kamar Needs Cleaning',k.kamarNeedsCleaning || 0);
+    buatKartuCamp('Kamar Needs Cleaning',k.kamarNeedsCleaning || 0) +
+    buatKartuCamp('Kamar LAST WEEK',k.kamarLastWeek || 0,'orange');
 
   $('campRingkasanSlot').innerHTML =
     buatKartuCamp('Jumlah Slot',k.jumlahSlot || 0) +
     buatKartuCamp('Slot Terpakai',k.slotTerpakai || 0) +
     buatKartuCamp('Slot Available',k.slotAvailable || 0,'green') +
-    buatKartuCamp('Slot Needs Cleaning',k.slotNeedsCleaning || 0);
+    buatKartuCamp('Slot Needs Cleaning',k.slotNeedsCleaning || 0) +
+    buatKartuCamp('Slot LAST WEEK',k.slotLastWeek || 0,'orange');
 }
 
 function renderPerbandinganCamp() {
@@ -1289,7 +1294,8 @@ function renderPerbandinganCamp() {
 
   const kebutuhan = Number(r.total) || 0;
   const available = Number(k.slotAvailable) || 0;
-  const setelahCleaning = available + (Number(k.slotNeedsCleaning) || 0);
+  const cleaning = Number(k.slotNeedsCleaning) || 0;
+  const setelahCleaning = available + cleaning;
   const selisihAvailable = available - kebutuhan;
   const selisihSetelahCleaning = setelahCleaning - kebutuhan;
 
@@ -1306,7 +1312,11 @@ function renderPerbandinganCamp() {
       </div>
       <div class="camp-comparison-row">
         <span>Slot Needs Cleaning</span>
-        <strong>${k.slotNeedsCleaning || 0} slot</strong>
+        <strong>${cleaning} slot</strong>
+      </div>
+      <div class="camp-comparison-row">
+        <span>Slot LAST WEEK</span>
+        <strong>${Number(k.slotLastWeek) || 0} slot</strong>
       </div>
       <div class="camp-comparison-row">
         <span>Potensi slot setelah cleaning</span>
@@ -1326,6 +1336,7 @@ function renderPerbandinganCamp() {
       </div>
       <div class="camp-note">
         Perbandingan ini merupakan perkiraan kapasitas total.
+        Slot LAST WEEK ditampilkan terpisah dan tidak dimasukkan ke slot Available.
         Kesesuaian penempatan putra dan putri tetap perlu diperiksa berdasarkan camp yang dipilih.
       </div>
     </div>
